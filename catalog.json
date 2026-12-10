@@ -3,7 +3,7 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://pyungkwang.com/main/sub.html?Mode=view&category=&key=&keyfield=&num=12422&page=1&pageCode=40&srcYear=&vodType=7",
   "updatedAt": "2026-12-10",
-  "note": "공식 게시물에서 확인된 항목 우선 등록. audioUrl/videoUrl은 공식 공개 미디어 주소와 이용 조건이 확인된 경우에만 입력.",
+  "note": "2026년 공식 게시판 검색 결과에서 호산나 찬양대 항목을 확인한 부분 수록본. 일부 항목은 개별 게시물 URL 대신 해당 날짜가 노출된 공식 게시판 목록 페이지로 연결됨. 제목이 불명확한 2026-03-29 항목은 확인 필요. 2026년 1~2월 및 검색으로 검증되지 않은 주차는 추가 확인 필요. MP3/MP4 직접 URL은 공개 접근 주소 및 이용 조건을 확인하지 못해 모두 빈 문자열.",
   "songs": [
     {
       "id": "2026-12-06-13067",
@@ -34,6 +34,70 @@
       "date": "2026-10-25",
       "title": "이는 나의 몸과 피니",
       "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12982&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-10-18-board-listing",
+      "date": "2026-10-18",
+      "title": "비 준비하시니",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5407&page=3&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-10-11-board-listing",
+      "date": "2026-10-11",
+      "title": "이 세상의 부요함보다",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5407&page=3&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-10-04-board-listing",
+      "date": "2026-10-04",
+      "title": "길 만드시는 주",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5407&page=3&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-09-27-board-listing",
+      "date": "2026-09-27",
+      "title": "주님의 바람",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5782&page=5&pageCode=40&vodType=15",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-09-20-board-listing",
+      "date": "2026-09-20",
+      "title": "그 은혜가 족하네",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5782&page=5&pageCode=40&vodType=15",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-08-30-board-listing",
+      "date": "2026-08-30",
+      "title": "살든지 죽든지",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5782&page=5&pageCode=40&vodType=15",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-08-23-board-listing",
+      "date": "2026-08-23",
+      "title": "하나님은 우리의 피난처",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5782&page=5&pageCode=40&vodType=15",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-07-26-board-listing",
+      "date": "2026-07-26",
+      "title": "예수 더 알기 원하네",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=7640&page=7&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
@@ -70,10 +134,50 @@
       "videoUrl": ""
     },
     {
+      "id": "2026-06-07-board-listing",
+      "date": "2026-06-07",
+      "title": "저 높은 곳을 향하여",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12102&page=11&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-05-31-board-listing",
+      "date": "2026-05-31",
+      "title": "어려운 일 당할 때",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12102&page=11&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
       "id": "2026-04-19-12500",
       "date": "2026-04-19",
       "title": "내게 능력 주시는 자",
       "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12500&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-12-board-listing",
+      "date": "2026-04-12",
+      "title": "예수 참 빛 참 소망",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5854&page=15&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-05-board-listing",
+      "date": "2026-04-05",
+      "title": "무덤에 머물러",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5854&page=15&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-03-29-board-listing",
+      "date": "2026-03-29",
+      "title": "(제목 확인 필요)",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=5854&page=15&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     }
