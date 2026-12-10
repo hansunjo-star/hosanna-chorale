@@ -88,12 +88,15 @@ function render(){
  const rows=songs.filter(s=>(!month||s.date.slice(5,7)===month)&&(!term||(s.title+" "+s.date).toLocaleLowerCase("ko").includes(term))&&(!media||(media==="audio"?!!s.audioUrl:media==="video"?!!s.videoUrl:!!s.postUrl)));
  $("#resultCount").textContent=rows.length+"곡 표시 · 전체 "+songs.length+"곡";
  $("#songList").innerHTML=rows.length?rows.map(s=>`<article class="song ${s.id===currentId?"active":""}">
-  <div class="play-icon">${s.audioUrl||s.videoUrl?"▶":"♪"}</div><div class="song-info"><div class="song-date">${esc(s.date)}</div><div class="song-title">${esc(s.title)}</div><div class="song-status">${s.audioUrl?"MP3":""}${s.audioUrl&&s.videoUrl?" · ":""}${s.videoUrl?"MP4":""}${!s.audioUrl&&!s.videoUrl?"공식 원문 연결":"사이트 내 재생 가능"}</div></div>
+  <div class="play-icon">${s.audioUrl||s.videoUrl?"▶":"♪"}</div><div class="song-info"><div class="song-date">${esc(s.date)}</div><div class="song-title">${esc(s.title)}</div><div class="song-status">${s.audioUrl?"MP3":""}${s.audioUrl&&s.videoUrl?" · ":""}${s.videoUrl?"MP4":""}${!s.audioUrl&&!s.videoUrl?"곡 선택 시 공식 게시물 바로 열기":"사이트 내 재생 가능"}</div></div>
   <button class="song-action" data-play="${esc(s.id)}" aria-label="${esc(s.title)} 선택">▶</button></article>`).join(""):'<div class="empty">검색 결과가 없습니다.</div>';
  document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>playSong(b.dataset.play)));
 }
 function playSong(id){
- const s=songs.find(x=>x.id===id);if(!s)return;currentId=id;$("#nowTitle").textContent=s.title;$("#nowMeta").textContent=s.date+" · 평광교회 호산나 찬양대";
+ const s=songs.find(x=>x.id===id);if(!s)return;currentId=id;
+ // 공식 미디어 직접 주소가 없으면 곡 선택 한 번으로 공식 게시물을 바로 연다.
+ if(!s.audioUrl&&!s.videoUrl&&s.postUrl){window.open(s.postUrl,"_blank","noopener,noreferrer");$("#nowTitle").textContent=s.title;$("#nowMeta").textContent=s.date+" · 공식 게시물을 새 창으로 열었습니다.";render();return;}
+ $("#nowTitle").textContent=s.title;$("#nowMeta").textContent=s.date+" · 평광교회 호산나 찬양대";
  const stage=$("#playerStage"),actions=$("#playerActions");stage.innerHTML="";
  if(s.audioUrl){const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.src=s.audioUrl;stage.append(a);}
  else if(s.videoUrl){const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=s.videoUrl;stage.append(v);}
