@@ -1,0 +1,81 @@
+{
+  "year": 2026,
+  "choir": "평광교회 호산나 찬양대",
+  "source": "https://pyungkwang.com/main/sub.html?Mode=view&category=&key=&keyfield=&num=12422&page=1&pageCode=40&srcYear=&vodType=7",
+  "updatedAt": "2026-12-10",
+  "note": "공식 게시물에서 확인된 항목 우선 등록. audioUrl/videoUrl은 공식 공개 미디어 주소와 이용 조건이 확인된 경우에만 입력.",
+  "songs": [
+    {
+      "id": "2026-12-06-13067",
+      "date": "2026-12-06",
+      "title": "예수 그리스도 찬양하여라",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=13067&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-11-29-13060",
+      "date": "2026-11-29",
+      "title": "예수 우리들의 밝은 빛",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=13060&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-11-01-12989",
+      "date": "2026-11-01",
+      "title": "선한 싸움",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12989&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-10-25-12982",
+      "date": "2026-10-25",
+      "title": "이는 나의 몸과 피니",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12982&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-07-19-12700",
+      "date": "2026-07-19",
+      "title": "예수로 새 힘 얻으리",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12700&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-07-12-12693",
+      "date": "2026-07-12",
+      "title": "나의 입술로 찬양",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12693&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-06-21-12637",
+      "date": "2026-06-21",
+      "title": "사랑",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12637&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-06-14-12630",
+      "date": "2026-06-14",
+      "title": "임재",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12630&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-19-12500",
+      "date": "2026-04-19",
+      "title": "내게 능력 주시는 자",
+      "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12500&page=1&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    }
+  ]
+}
