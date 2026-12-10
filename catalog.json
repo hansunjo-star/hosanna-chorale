@@ -3,7 +3,7 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://pyungkwang.com/main/sub.html?Mode=view&category=&key=&keyfield=&num=12422&page=1&pageCode=40&srcYear=&vodType=7",
   "updatedAt": "2026-12-10",
-  "note": "공식 게시판 목록과 개별 게시물에서 날짜·곡명·게시물 번호를 대조한 항목만 수록. MP3/MP4 직접 공개 URL은 별도 검증 전까지 비워 둠. 2026년 전체 연도 자료는 계속 대조 중이며, 확인되지 않은 링크는 임의로 생성하지 않음.",
+  "note": "2026년 3~5월 자료를 공식 게시판의 호산나 찬양대 개별 게시물에서 날짜·곡명·게시물 번호로 대조해 보완함. 기존 5월 게시물 중 잘못 연결된 게시물 번호도 바로잡음. MP3/MP4 직접 공개 URL은 별도 검증 전까지 비워 둠. 연도 전체 자료는 계속 대조 중.",
   "songs": [
     {
       "id": "2026-12-06-13067",
@@ -198,18 +198,26 @@
       "videoUrl": ""
     },
     {
-      "id": "2026-05-24-12331",
-      "date": "2026-05-24",
-      "title": "기름 부으심",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12331&page=15&pageCode=40&vodType=7",
+      "id": "2026-05-31-12603",
+      "date": "2026-05-31",
+      "title": "어려운 일 당할 때",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12603&page=14&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
     {
-      "id": "2026-05-17-12315",
+      "id": "2026-05-24-12586",
+      "date": "2026-05-24",
+      "title": "기름 부으심",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12586&page=15&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-05-17-12568",
       "date": "2026-05-17",
       "title": "아무것도 염려하지 말고",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12315&page=15&pageCode=40&vodType=7",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12568&page=15&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
@@ -226,6 +234,70 @@
       "date": "2026-05-03",
       "title": "어린아이 같은 믿음",
       "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12535&page=16&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-26-12519",
+      "date": "2026-04-26",
+      "title": "참 믿음을 주소서",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12519&page=17&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-19-12501",
+      "date": "2026-04-19",
+      "title": "내게 능력 주시는 자",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12501&page=17&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-12-12485",
+      "date": "2026-04-12",
+      "title": "예수 참 빛 참 소망",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12485&page=18&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-04-05-12471",
+      "date": "2026-04-05",
+      "title": "무덤에 머물러",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12471&page=18&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-03-29-12452",
+      "date": "2026-03-29",
+      "title": "그는 실로",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12452&page=19&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-03-22-12435",
+      "date": "2026-03-22",
+      "title": "우리 때문에",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12435&page=19&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-03-15-12417",
+      "date": "2026-03-15",
+      "title": "그가 찔림은",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12417&page=20&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-03-08-12399",
+      "date": "2026-03-08",
+      "title": "영화로운 주 예수의",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12399&page=20&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
