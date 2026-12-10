@@ -3,7 +3,7 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://pyungkwang.com/main/sub.html?Mode=view&category=&key=&keyfield=&num=12422&page=1&pageCode=40&srcYear=&vodType=7",
   "updatedAt": "2026-12-10",
-  "note": "공식 찬양대 게시판 목록에서 호산나 찬양대의 날짜·곡명을 확인하고, 각 항목을 눌러 개별 게시물 번호까지 확인한 2026년 7월 26일~12월 6일 자료. MP3/MP4 직접 공개 URL은 별도 검증 전까지 비워 둠. 그 이전 기간은 추가 확인 필요.",
+  "note": "공식 게시판의 목록과 개별 게시물 화면에서 날짜·곡명·게시물 번호를 확인한 항목만 수록. MP3/MP4 직접 공개 URL은 별도 검증 전까지 비워 둠. 2026년 전체 연도 자료는 아직 추가 확인 중.",
   "songs": [
     {
       "id": "2026-12-06-13067",
@@ -162,6 +162,46 @@
       "date": "2026-07-26",
       "title": "예수 더 알기 원하네",
       "postUrl": "https://pyungkwang.com/main/sub.html?Mode=view&num=12742&page=10&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-07-19-12725",
+      "date": "2026-07-19",
+      "title": "예수로 새 힘 얻으리",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12725&page=11&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-06-21-12654",
+      "date": "2026-06-21",
+      "title": "사랑",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12654&page=6&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-06-14-12637",
+      "date": "2026-06-14",
+      "title": "임재",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12637&page=6&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-01-25-12295",
+      "date": "2026-01-25",
+      "title": "삶이 예배가 되도록",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12295&page=16&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2026-01-18-12279",
+      "date": "2026-01-18",
+      "title": "빈 그릇",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12279&page=16&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     }
