@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>호산나 찬양 아카이브</title>
+<style>
+:root{color-scheme:dark;--bg:#101923;--panel:#192633;--muted:#a9bac8;--line:#304352;--accent:#b9d9c5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101923,#172a32);color:#f3f6f5;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{padding:52px 22px 34px;text-align:center;background:radial-gradient(ellipse at top,#315044 0,transparent 65%)}
+header .eyebrow{color:var(--accent);letter-spacing:.18em;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,6vw,48px);margin:12px 0 8px}header p{color:var(--muted);margin:0}
+main{max-width:1050px;margin:auto;padding:22px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 22px}
+input,select{background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
+input{flex:1;min-width:200px}
+#count{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{background:rgba(25,38,51,.92);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.date{font-size:13px;color:var(--accent);font-weight:700}.song{font-size:19px;font-weight:700;margin:6px 0}
+.note{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+a,button{border:1px solid #547568;background:#29483d;color:#f5fff8;border-radius:9px;padding:10px 13px;text-decoration:none;font:inherit;font-size:13px}
+a:hover,button:hover{background:#37604f}
+.player{grid-column:1/-1;width:100%;margin-top:6px}.player audio,.player video{width:100%}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:34px 18px}
+@media(max-width:600px){.card{grid-template-columns:1fr}.actions a{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">PYUNGKWANG CHURCH · HOSANNA</div><h1>호산나 찬양 아카이브</h1><p>2026년 주일 찬양을 날짜와 곡명으로 찾아보세요.</p></header>
+<main>
+<div class="toolbar"><input id="q" type="search" placeholder="곡명 또는 날짜 검색"><select id="month"><option value="">전체 월</option><option value="01">1월</option><option value="02">2월</option><option value="03">3월</option><option value="04">4월</option><option value="05">5월</option><option value="06">6월</option><option value="07">7월</option><option value="08">8월</option><option value="09">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></div>
+<p id="count"></p><section id="list"></section>
+</main>
+<footer>본 사이트는 찬양 자료를 정리하기 위한 비공식 아카이브입니다. 음원·영상은 평광교회 원문 게시물에서 제공되는 링크를 이용합니다.</footer>
+<script>
+const songs=[
+{date:"2026-12-06",title:"예수 그리스도 찬양하여라",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=13067&page=1&pageCode=40&vodType=7"},
+{date:"2026-11-29",title:"예수 우리들의 밝은 빛",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=13060&page=1&pageCode=40&vodType=7"},
+{date:"2026-11-01",title:"선한 싸움",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12989&page=1&pageCode=40&vodType=7"},
+{date:"2026-10-25",title:"이는 나의 몸과 피니",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12982&page=1&pageCode=40&vodType=7"},
+{date:"2026-07-19",title:"예수로 새 힘 얻으리",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12700&page=1&pageCode=40&vodType=7"},
+{date:"2026-07-12",title:"나의 입술로 찬양",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12693&page=1&pageCode=40&vodType=7"},
+{date:"2026-06-21",title:"사랑",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12637&page=1&pageCode=40&vodType=7"},
+{date:"2026-06-14",title:"임재",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12630&page=1&pageCode=40&vodType=7"},
+{date:"2026-04-19",title:"내게 능력 주시는 자",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12500&page=1&pageCode=40&vodType=7"}
+];
+const q=document.querySelector('#q'),m=document.querySelector('#month'),list=document.querySelector('#list'),count=document.querySelector('#count');
+function render(){let term=q.value.trim().toLowerCase();let rows=songs.filter(s=>(!m.value||s.date.slice(5,7)===m.value)&&(!term||(s.title+' '+s.date).toLowerCase().includes(term))).sort((a,b)=>b.date.localeCompare(a.date));count.textContent=rows.length+'개 게시물 · 현재 확인된 게시물';list.innerHTML=rows.length?rows.map(s=>`<article class="card"><div><div class="date">${s.date}</div><div class="song">${s.title}</div><div class="note">음원·영상 주소는 원문 게시물에서 확인할 수 있습니다.</div></div><div class="actions"><a href="${s.url}" target="_blank" rel="noopener">원문에서 재생 ↗</a></div></article>`).join(''):'<div class="empty">검색 결과가 없습니다.</div>'}
+q.addEventListener('input',render);m.addEventListener('change',render);render();
+</script>
+</body></html>
