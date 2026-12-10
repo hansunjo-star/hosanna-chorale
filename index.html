@@ -1,53 +1,111 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12231e">
+<meta name="description" content="평광교회 호산나 찬양대 2026년 찬양 아카이브">
 <title>호산나 찬양 아카이브</title>
 <style>
-:root{color-scheme:dark;--bg:#101923;--panel:#192633;--muted:#a9bac8;--line:#304352;--accent:#b9d9c5}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101923,#172a32);color:#f3f6f5;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-header{padding:52px 22px 34px;text-align:center;background:radial-gradient(ellipse at top,#315044 0,transparent 65%)}
-header .eyebrow{color:var(--accent);letter-spacing:.18em;font-size:12px;font-weight:700}
-h1{font-size:clamp(30px,6vw,48px);margin:12px 0 8px}header p{color:var(--muted);margin:0}
-main{max-width:1050px;margin:auto;padding:22px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 22px}
-input,select{background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
-input{flex:1;min-width:200px}
-#count{color:var(--muted);font-size:14px;margin:0 0 12px}
-.card{background:rgba(25,38,51,.92);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
-.date{font-size:13px;color:var(--accent);font-weight:700}.song{font-size:19px;font-weight:700;margin:6px 0}
-.note{font-size:13px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-a,button{border:1px solid #547568;background:#29483d;color:#f5fff8;border-radius:9px;padding:10px 13px;text-decoration:none;font:inherit;font-size:13px}
-a:hover,button:hover{background:#37604f}
-.player{grid-column:1/-1;width:100%;margin-top:6px}.player audio,.player video{width:100%}
-.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:34px 18px}
-@media(max-width:600px){.card{grid-template-columns:1fr}.actions a{flex:1;text-align:center}}
+:root{--bg:#0d1714;--panel:#17251f;--panel2:#1d3028;--line:#30473c;--text:#f1f5ee;--muted:#a8b8ad;--gold:#d7c18b;--green:#a9c7ae;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#315445 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+a{color:inherit}button,input,select{font:inherit}
+header{max-width:1180px;margin:auto;padding:54px 24px 30px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.2em}
+.brand:before{content:"✦";font-size:20px}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(34px,6vw,62px);font-weight:500;letter-spacing:-.04em;margin:18px 0 10px}
+.subtitle{color:var(--muted);font-size:15px;line-height:1.7;margin:0}
+.hero-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{border:1px solid #52675a;border-radius:14px;padding:12px 16px;background:#14231dcc;min-width:112px}
+.stat strong{display:block;font-size:22px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:12px 24px 70px}
+.playerbox{background:linear-gradient(135deg,#1b3028,#15231e);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:8px 0 24px}
+.player-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em}
+.now-title{font-size:22px;font-weight:750;margin:7px 0 3px}.now-meta{font-size:13px;color:var(--muted)}
+.player-stage{margin-top:18px;background:#09110e;border:1px solid #31473c;border-radius:15px;overflow:hidden;min-height:90px;display:grid;place-items:center}
+.player-stage audio,.player-stage video{width:100%;display:block;max-height:440px}
+.player-stage iframe{width:100%;height:min(56vw,520px);min-height:250px;border:0;background:#101714}
+.player-placeholder{text-align:center;padding:25px;color:var(--muted);line-height:1.7;font-size:13px}
+.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #5c7868;background:#294b3b;color:#f6fff7;text-decoration:none;border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer}
+.btn:hover{background:#37634d}.btn.secondary{background:transparent;border-color:var(--line);color:var(--muted)}
+.controls{display:grid;grid-template-columns:minmax(200px,1fr) 170px 150px;gap:10px;margin:22px 0 14px}
+input,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 14px;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 12px}
+.section-head h2{font-size:19px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:0}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.song{display:flex;align-items:center;gap:15px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:15px;transition:.18s}
+.song:hover{transform:translateY(-2px);border-color:#718b77}
+.song.active{border-color:var(--gold);background:#26372d}
+.play-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#304c3b;color:var(--gold);font-size:16px}
+.song-info{min-width:0;flex:1}.song-date{font-size:11px;color:var(--green);font-weight:750;letter-spacing:.05em}
+.song-title{font-size:16px;font-weight:700;margin:4px 0;overflow-wrap:anywhere}.song-status{font-size:11px;color:var(--muted)}
+.song-action{border:0;background:transparent;color:var(--gold);font-size:20px;cursor:pointer;padding:8px}
+.empty{grid-column:1/-1;text-align:center;padding:42px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.notice{margin-top:24px;border-left:3px solid var(--gold);padding:12px 15px;background:#17251f;color:var(--muted);font-size:12px;line-height:1.8}
+footer{text-align:center;color:#819188;font-size:11px;padding:28px 20px 42px}
+@media(max-width:720px){header{padding-top:38px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.list{grid-template-columns:1fr}.playerbox{padding:16px}.section-head{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">PYUNGKWANG CHURCH · HOSANNA</div><h1>호산나 찬양 아카이브</h1><p>2026년 주일 찬양을 날짜와 곡명으로 찾아보세요.</p></header>
+<header>
+ <div class="brand">PYUNGKWANG CHURCH · HOSANNA CHORALE</div>
+ <h1>호산나 찬양 아카이브</h1>
+ <p class="subtitle">찬양의 순간을 날짜와 곡명으로 찾아 다시 듣는 공간<br>평광교회 호산나 찬양대 · 2026</p>
+ <div class="hero-row">
+  <div class="stat"><strong id="totalCount">—</strong><span>등록 찬양</span></div>
+  <div class="stat"><strong>2026</strong><span>아카이브 연도</span></div>
+  <div class="stat"><strong>매주 월요일</strong><span>업데이트 확인</span></div>
+ </div>
+</header>
 <main>
-<div class="toolbar"><input id="q" type="search" placeholder="곡명 또는 날짜 검색"><select id="month"><option value="">전체 월</option><option value="01">1월</option><option value="02">2월</option><option value="03">3월</option><option value="04">4월</option><option value="05">5월</option><option value="06">6월</option><option value="07">7월</option><option value="08">8월</option><option value="09">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></div>
-<p id="count"></p><section id="list"></section>
+ <section class="playerbox" aria-label="찬양 플레이어">
+  <div class="player-head"><div><div class="kicker">NOW PLAYING</div><div class="now-title" id="nowTitle">찬양을 선택해 주세요</div><div class="now-meta" id="nowMeta">목록에서 곡을 선택하면 재생 정보가 표시됩니다.</div></div><div class="kicker">HOSANNA 2026</div></div>
+  <div class="player-stage" id="playerStage"><div class="player-placeholder">목록에서 곡을 선택하세요.<br>공식 MP3·MP4 주소가 등록된 곡은 이곳에서 바로 재생됩니다.</div></div>
+  <div class="player-actions" id="playerActions"></div>
+ </section>
+ <div class="controls">
+  <input id="search" type="search" placeholder="곡명 또는 날짜 검색…" aria-label="곡명 또는 날짜 검색">
+  <select id="month" aria-label="월별 필터"><option value="">전체 월</option><option value="01">1월</option><option value="02">2월</option><option value="03">3월</option><option value="04">4월</option><option value="05">5월</option><option value="06">6월</option><option value="07">7월</option><option value="08">8월</option><option value="09">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select>
+  <select id="media" aria-label="미디어 필터"><option value="">모든 자료</option><option value="audio">MP3 등록</option><option value="video">MP4 등록</option><option value="source">원문 링크</option></select>
+ </div>
+ <div class="section-head"><h2>2026년 찬양 목록</h2><p id="resultCount">목록을 불러오는 중…</p></div>
+ <section class="list" id="songList"><div class="empty">찬양 목록을 불러오고 있습니다.</div></section>
+ <div class="notice">※ 현재 목록은 공식 게시판에서 확인된 자료를 우선 수록한 것입니다. MP3·MP4 직접 재생은 공식 미디어 주소가 카탈로그에 등록된 곡에 한해 제공됩니다. 주소가 없는 곡은 평광교회 원문 게시물에서 재생할 수 있습니다. 교회 자료의 저작권과 이용 조건을 존중하며 원본 파일을 무단 복제·재배포하지 않습니다.</div>
 </main>
-<footer>본 사이트는 찬양 자료를 정리하기 위한 비공식 아카이브입니다. 음원·영상은 평광교회 원문 게시물에서 제공되는 링크를 이용합니다.</footer>
+<footer>Unofficial archive for personal and choir reference · Source: Pyungkwang Church official choir board</footer>
 <script>
-const songs=[
-{date:"2026-12-06",title:"예수 그리스도 찬양하여라",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=13067&page=1&pageCode=40&vodType=7"},
-{date:"2026-11-29",title:"예수 우리들의 밝은 빛",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=13060&page=1&pageCode=40&vodType=7"},
-{date:"2026-11-01",title:"선한 싸움",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12989&page=1&pageCode=40&vodType=7"},
-{date:"2026-10-25",title:"이는 나의 몸과 피니",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12982&page=1&pageCode=40&vodType=7"},
-{date:"2026-07-19",title:"예수로 새 힘 얻으리",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12700&page=1&pageCode=40&vodType=7"},
-{date:"2026-07-12",title:"나의 입술로 찬양",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12693&page=1&pageCode=40&vodType=7"},
-{date:"2026-06-21",title:"사랑",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12637&page=1&pageCode=40&vodType=7"},
-{date:"2026-06-14",title:"임재",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12630&page=1&pageCode=40&vodType=7"},
-{date:"2026-04-19",title:"내게 능력 주시는 자",url:"https://pyungkwang.com/main/sub.html?Mode=view&num=12500&page=1&pageCode=40&vodType=7"}
-];
-const q=document.querySelector('#q'),m=document.querySelector('#month'),list=document.querySelector('#list'),count=document.querySelector('#count');
-function render(){let term=q.value.trim().toLowerCase();let rows=songs.filter(s=>(!m.value||s.date.slice(5,7)===m.value)&&(!term||(s.title+' '+s.date).toLowerCase().includes(term))).sort((a,b)=>b.date.localeCompare(a.date));count.textContent=rows.length+'개 게시물 · 현재 확인된 게시물';list.innerHTML=rows.length?rows.map(s=>`<article class="card"><div><div class="date">${s.date}</div><div class="song">${s.title}</div><div class="note">음원·영상 주소는 원문 게시물에서 확인할 수 있습니다.</div></div><div class="actions"><a href="${s.url}" target="_blank" rel="noopener">원문에서 재생 ↗</a></div></article>`).join(''):'<div class="empty">검색 결과가 없습니다.</div>'}
-q.addEventListener('input',render);m.addEventListener('change',render);render();
+let songs=[], currentId=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function loadCatalog(){
+ try{const res=await fetch("./catalog.json",{cache:"no-store"});if(!res.ok)throw new Error("catalog.json 로드 실패");const data=await res.json();songs=(data.songs||[]).sort((a,b)=>b.date.localeCompare(a.date));$("#totalCount").textContent=songs.length;render();}
+ catch(e){$("#songList").innerHTML='<div class="empty">목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';$("#resultCount").textContent="데이터 연결 오류";}
+}
+function render(){
+ const term=$("#search").value.trim().toLocaleLowerCase("ko"), month=$("#month").value, media=$("#media").value;
+ const rows=songs.filter(s=>(!month||s.date.slice(5,7)===month)&&(!term||(s.title+" "+s.date).toLocaleLowerCase("ko").includes(term))&&(!media||(media==="audio"?!!s.audioUrl:media==="video"?!!s.videoUrl:!!s.postUrl)));
+ $("#resultCount").textContent=rows.length+"곡 표시 · 전체 "+songs.length+"곡";
+ $("#songList").innerHTML=rows.length?rows.map(s=>`<article class="song ${s.id===currentId?"active":""}">
+  <div class="play-icon">${s.audioUrl||s.videoUrl?"▶":"♪"}</div><div class="song-info"><div class="song-date">${esc(s.date)}</div><div class="song-title">${esc(s.title)}</div><div class="song-status">${s.audioUrl?"MP3":""}${s.audioUrl&&s.videoUrl?" · ":""}${s.videoUrl?"MP4":""}${!s.audioUrl&&!s.videoUrl?"공식 원문 연결":"사이트 내 재생 가능"}</div></div>
+  <button class="song-action" data-play="${esc(s.id)}" aria-label="${esc(s.title)} 선택">▶</button></article>`).join(""):'<div class="empty">검색 결과가 없습니다.</div>';
+ document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>playSong(b.dataset.play)));
+}
+function playSong(id){
+ const s=songs.find(x=>x.id===id);if(!s)return;currentId=id;$("#nowTitle").textContent=s.title;$("#nowMeta").textContent=s.date+" · 평광교회 호산나 찬양대";
+ const stage=$("#playerStage"),actions=$("#playerActions");stage.innerHTML="";
+ if(s.audioUrl){const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.src=s.audioUrl;stage.append(a);}
+ else if(s.videoUrl){const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=s.videoUrl;stage.append(v);}
+ else if(s.postUrl){const frame=document.createElement("iframe");frame.src=s.postUrl;frame.title="평광교회 원문 플레이어";frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";stage.append(frame);}
+ else stage.innerHTML='<div class="player-placeholder">아직 공식 미디어 주소가 등록되지 않았습니다.</div>';
+ actions.innerHTML="";
+ if(s.audioUrl){const a=document.createElement("a");a.className="btn";a.href=s.audioUrl;a.download="";a.textContent="MP3 파일 열기";actions.append(a);}
+ if(s.videoUrl){const a=document.createElement("a");a.className="btn";a.href=s.videoUrl;a.target="_blank";a.rel="noopener";a.textContent="MP4 영상 열기";actions.append(a);}
+ if(s.postUrl){const a=document.createElement("a");a.className="btn secondary";a.href=s.postUrl;a.target="_blank";a.rel="noopener";a.textContent="교회 원문 새 창에서 열기 ↗";actions.append(a);}
+ render();
+}
+$("#search").addEventListener("input",render);$("#month").addEventListener("change",render);$("#media").addEventListener("change",render);
+loadCatalog();
 </script>
 </body></html>
