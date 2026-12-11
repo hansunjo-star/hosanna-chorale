@@ -3,8 +3,40 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://pyungkwang.com/main/sub.html?pageCode=40",
   "updatedAt": "2026-12-11",
-  "note": "공식 게시판의 호산나 찬양대 게시물을 개별 게시물로 대조해 날짜·곡명·게시물 번호를 확인함. 현재 42건 등록. 2025년 전체 게시물 대조는 계속 진행 중. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
+  "note": "공식 게시판의 호산나 찬양대 게시물을 개별 게시물로 대조해 날짜·곡명·게시물 번호를 확인함. 현재 46건 등록. 2025년 전체 게시물 대조는 계속 진행 중. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
   "songs": [
+    {
+      "id": "2025-12-28-12230",
+      "date": "2025-12-28",
+      "title": "주의 은혜라",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12230&page=25&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-12-21-12214",
+      "date": "2025-12-21",
+      "title": "별빛 속에 빛나는 주님",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12214&page=25&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-12-14-12197",
+      "date": "2025-12-14",
+      "title": "예수 그리스도 찬양하여라",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12197&page=26&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-12-07-12180",
+      "date": "2025-12-07",
+      "title": "그 사랑 때문에",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=12180&page=26&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
     {
       "id": "2025-11-16-12125",
       "date": "2025-11-16",
