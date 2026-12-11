@@ -3,117 +3,21 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://www.pyungkwang.com/main/sub.html?pageCode=40",
   "updatedAt": "2026-12-11",
-  "note": "공식 게시판의 호산나 찬양대 개별 게시물을 대조해 날짜·곡명·게시물 번호를 확인함. 현재 16건 등록. 2024년 전체 게시물 대조는 계속 진행 중이며 미확인 곡은 임의로 추가하지 않음. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
+  "note": "공식 찬양대 게시물에서 확인된 자료를 수록했습니다. MP3/MP4 직접 공개 주소는 확인된 경우에만 입력합니다.",
   "songs": [
     {
-      "id": "2024-12-01-11279",
-      "date": "2024-12-01",
-      "title": "광야을 지나며",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11279&page=52&pageCode=40&vodType=7",
+      "id": "2024-01-07-10461",
+      "date": "2024-01-07",
+      "title": "축복",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10461&page=69&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
     {
-      "id": "2024-11-24-11259",
-      "date": "2024-11-24",
-      "title": "회복을 넘어 부흥으로",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11259&page=52&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-11-03-11207",
-      "date": "2024-11-03",
-      "title": "여호와 위대하신 나의 주여",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11207&page=54&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-10-27-11189",
-      "date": "2024-10-27",
-      "title": "여호와께 돌아가자",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11189&page=54&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-09-29-11120",
-      "date": "2024-09-29",
-      "title": "하나님의 전신갑주",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11120&page=56&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-09-22-11102",
-      "date": "2024-09-22",
-      "title": "어느 민족 누구에게나",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11102&page=57&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-09-15-11085",
-      "date": "2024-09-15",
-      "title": "예수 나를 오라 하네",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11085&page=57&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-09-08-11068",
-      "date": "2024-09-08",
-      "title": "송축해 내 영혼",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11068&page=58&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-09-01-11050",
-      "date": "2024-09-01",
-      "title": "내 모든 것 주께 맡기네",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11050&page=58&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-08-25-11033",
-      "date": "2024-08-25",
-      "title": "온전케 되리",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11033&page=59&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-08-18-11015",
-      "date": "2024-08-18",
-      "title": "주님의 솜씨",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11015&page=59&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-08-04-10979",
-      "date": "2024-08-04",
-      "title": "감사해 & 주는 거룩",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10979&page=3&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-04-07-10682",
-      "date": "2024-04-07",
-      "title": "십자가를 질 수 있나",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10682&page=52&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2024-03-31-10665",
-      "date": "2024-03-31",
-      "title": "부활, 그 기적",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10665&page=69&pageCode=40&vodType=7",
+      "id": "2024-01-14-10477",
+      "date": "2024-01-14",
+      "title": "주님을 기억합니다",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10477&page=69&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
@@ -126,10 +30,114 @@
       "videoUrl": ""
     },
     {
-      "id": "2024-01-14-10477",
-      "date": "2024-01-14",
-      "title": "주님을 기억합니다",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10477&page=69&pageCode=40&vodType=7",
+      "id": "2024-03-31-10665",
+      "date": "2024-03-31",
+      "title": "부활, 그 기적",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10665&page=69&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-04-07-10682",
+      "date": "2024-04-07",
+      "title": "십자가를 질 수 있나",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10682&page=52&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-08-04-10979",
+      "date": "2024-08-04",
+      "title": "감사해 & 주는 거룩",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=10979&page=3&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-08-18-11015",
+      "date": "2024-08-18",
+      "title": "주님의 솜씨",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11015&page=59&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-08-25-11033",
+      "date": "2024-08-25",
+      "title": "온전케 되리",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11033&page=59&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-09-01-11050",
+      "date": "2024-09-01",
+      "title": "내 모든 것 주께 맡기네",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11050&page=58&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-09-08-11068",
+      "date": "2024-09-08",
+      "title": "송축해 내 영혼",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11068&page=58&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-09-15-11085",
+      "date": "2024-09-15",
+      "title": "예수 나를 오라 하네",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11085&page=57&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-09-22-11102",
+      "date": "2024-09-22",
+      "title": "어느 민족 누구에게나",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11102&page=57&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-09-29-11120",
+      "date": "2024-09-29",
+      "title": "하나님의 전신갑주",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11120&page=56&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-10-27-11189",
+      "date": "2024-10-27",
+      "title": "여호와께 돌아가자",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11189&page=54&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-11-03-11207",
+      "date": "2024-11-03",
+      "title": "여호와 위대하신 나의 주여",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11207&page=54&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-11-24-11259",
+      "date": "2024-11-24",
+      "title": "회복을 넘어 부흥으로",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11259&page=52&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2024-12-01-11279",
+      "date": "2024-12-01",
+      "title": "광야을 지나며",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11279&page=52&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     }
