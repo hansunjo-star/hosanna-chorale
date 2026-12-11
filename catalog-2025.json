@@ -3,7 +3,7 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://pyungkwang.com/main/sub.html?pageCode=40",
   "updatedAt": "2026-12-11",
-  "note": "공식 찬양대 게시판에서 날짜·곡명·개별 게시물 번호를 확인한 2025년 자료 21건을 우선 수록함. 2025년 전체 게시물 대조는 진행 중이며, 확인되지 않은 날짜는 임의로 채우지 않음. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
+  "note": "공식 게시판 목록의 호산나 찬양대 행을 개별 게시물로 열어 날짜·곡명·게시물 번호를 대조해 추가 보완함. 현재 확인된 26건이며, 2025년 전체 게시물 대조는 계속 진행 중. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
   "songs": [
     {
       "id": "2025-11-16-12125",
@@ -94,10 +94,26 @@
       "videoUrl": ""
     },
     {
+      "id": "2025-08-24-11920",
+      "date": "2025-08-24",
+      "title": "항해자",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11920&page=33&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
       "id": "2025-08-17-11898",
       "date": "2025-08-17",
       "title": "주의 빛",
       "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11898&page=34&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-08-10-11882",
+      "date": "2025-08-10",
+      "title": "어둔 밤 마음에 잠겨",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11882&page=34&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
@@ -114,6 +130,14 @@
       "date": "2025-07-20",
       "title": "물 위를 걷는자",
       "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11832&page=36&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-07-13-11815",
+      "date": "2025-07-13",
+      "title": "내 하나님이여",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11815&page=36&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
@@ -138,6 +162,14 @@
       "date": "2025-06-22",
       "title": "옳은 길 따르라 의의 길을",
       "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11764&page=38&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-06-15-11744",
+      "date": "2025-06-15",
+      "title": "날 기도하게 하시려고",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11744&page=38&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     },
