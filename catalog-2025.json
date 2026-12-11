@@ -3,7 +3,7 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://pyungkwang.com/main/sub.html?pageCode=40",
   "updatedAt": "2026-12-11",
-  "note": "공식 게시판 목록의 호산나 찬양대 행을 개별 게시물로 열어 날짜·곡명·게시물 번호를 대조해 추가 보완함. 현재 확인된 26건이며, 2025년 전체 게시물 대조는 계속 진행 중. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
+  "note": "공식 게시판의 호산나 찬양대 게시물을 개별 게시물로 대조해 날짜·곡명·게시물 번호를 확인함. 현재 42건 등록. 2025년 전체 게시물 대조는 계속 진행 중. MP3/MP4 직접 공개 URL은 검증되지 않아 비워 둠.",
   "songs": [
     {
       "id": "2025-11-16-12125",
@@ -202,6 +202,142 @@
       "date": "2025-05-18",
       "title": "예수만 섬기는 우리집",
       "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11675&page=40&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-04-27-11624",
+      "date": "2025-04-27",
+      "title": "순종",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11624&page=42&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-04-20-11606",
+      "date": "2025-04-20",
+      "title": "무덤에 머물러",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11606&page=42&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-04-13-11589",
+      "date": "2025-04-13",
+      "title": "얼마나 아프셨나",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11589&page=43&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-04-06-11573",
+      "date": "2025-04-06",
+      "title": "오직 예수 그리스도 나의 주",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11573&page=43&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-03-30-11555",
+      "date": "2025-03-30",
+      "title": "갈보리 산 저 언덕 위에",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11555&page=44&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-03-23-11539",
+      "date": "2025-03-23",
+      "title": "평화의 기도",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11539&page=44&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-03-16-11523",
+      "date": "2025-03-16",
+      "title": "나 은혜없이 살 수가 없네",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11523&page=45&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-03-09-11506",
+      "date": "2025-03-09",
+      "title": "내 삶의 이유라",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11506&page=45&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-03-02-11490",
+      "date": "2025-03-02",
+      "title": "나의 힘이 되신 주님",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11490&page=46&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-02-23-11474",
+      "date": "2025-02-23",
+      "title": "영광의 왕 예수 그리스도",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11474&page=46&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-02-16-11457",
+      "date": "2025-02-16",
+      "title": "내 영혼이 은총 입어",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11457&page=47&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-02-09-11440",
+      "date": "2025-02-09",
+      "title": "주와 같이 되기를",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11440&page=47&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-02-02-11423",
+      "date": "2025-02-02",
+      "title": "그 크신 하나님의 사랑",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11423&page=48&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-01-26-11408",
+      "date": "2025-01-26",
+      "title": "주님은 산 같아서",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11408&page=48&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-01-19-11392",
+      "date": "2025-01-19",
+      "title": "주님 계시니",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11392&page=49&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-01-12-11374",
+      "date": "2025-01-12",
+      "title": "다시",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11374&page=49&pageCode=40&vodType=7",
+      "audioUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "2025-01-05-11358",
+      "date": "2025-01-05",
+      "title": "축복",
+      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=11358&page=50&pageCode=40&vodType=7",
       "audioUrl": "",
       "videoUrl": ""
     }
