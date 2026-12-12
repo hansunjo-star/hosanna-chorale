@@ -3,24 +3,8 @@
   "choir": "평광교회 호산나 찬양대",
   "source": "https://www.pyungkwang.com/main/sub.html?pageCode=40",
   "updatedAt": "2026-12-12",
-  "note": "2023년 공식 게시판에서 개별 게시물까지 확인한 자료의 일부입니다. 연간 전체 자료 대조가 진행 중이며, 미확인 곡은 임의로 추가하지 않았습니다. MP3/MP4 직접 공개 주소는 확인된 경우에만 입력합니다.",
+  "note": "공식 게시판에서 개별 게시물까지 확인한 자료만 수록합니다. 2023-03-26 및 2023-04-02 항목은 기존 등록 정보가 잘못되어 확인 전까지 제외했습니다. 연간 전체 자료 대조가 진행 중입니다. MP3/MP4 직접 공개 주소는 확인된 경우에만 입력합니다.",
   "songs": [
-    {
-      "id": "2023-03-26-9316",
-      "date": "2023-03-26",
-      "title": "아무 흠도 없고",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=9316&page=95&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
-    {
-      "id": "2023-04-02-9333",
-      "date": "2023-04-02",
-      "title": "그가",
-      "postUrl": "https://www.pyungkwang.com/main/sub.html?Mode=view&num=9333&page=95&pageCode=40&vodType=7",
-      "audioUrl": "",
-      "videoUrl": ""
-    },
     {
       "id": "2023-06-04-9923",
       "date": "2023-06-04",
