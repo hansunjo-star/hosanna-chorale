@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#234636">
+<title>성경 쓰기</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --card:#fffdf8; --ink:#2b2620; --muted:#7a6f60;
+    --green:#234636; --green2:#2f5d47; --gold:#b98a2f; --line:#e3d9c6;
+    --danger:#b23a2e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    font-size:17px;line-height:1.6}
+  header{background:var(--green);color:#f7f2e4;padding:28px 20px 22px;text-align:center}
+  header h1{margin:0;font-size:30px;letter-spacing:.02em}
+  header p{margin:8px 0 0;color:#d8e2d2;font-size:15px}
+  main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(60,45,20,.06)}
+  .card h2{margin:0 0 14px;font-size:20px;color:var(--green)}
+  label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+  label:first-of-type{margin-top:0}
+  input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;
+    padding:12px;font-size:17px;font-family:inherit;background:#fff;color:var(--ink)}
+  textarea{min-height:180px;resize:vertical;line-height:1.7}
+  input:focus,textarea:focus{outline:2px solid var(--green2);border-color:var(--green2)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:140px}
+  button{border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;
+    cursor:pointer;font-family:inherit}
+  button:disabled{opacity:.55;cursor:default}
+  .primary{background:var(--green);color:#fff;width:100%;margin-top:16px;font-size:18px;padding:15px}
+  .ghost{background:#efe7d6;color:var(--green)}
+  .small{padding:8px 13px;font-size:14px;border-radius:999px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .chip{background:#efe7d6;color:var(--ink);border:1.5px solid var(--line)}
+  .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .toolbar input{flex:1;min-width:160px}
+  #status{min-height:26px;margin:12px 2px 0;font-size:15px;color:var(--green2);font-weight:700}
+  #status.err{color:var(--danger)}
+  .entry{border-top:1px solid var(--line);padding:16px 2px}
+  .entry:first-child{border-top:0;padding-top:4px}
+  .meta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .name{font-weight:800;color:var(--green);font-size:18px}
+  .date{color:var(--muted);font-size:14px}
+  .passage{display:inline-block;background:#efe7d6;color:#6d5518;border-radius:999px;
+    padding:2px 11px;font-size:14px;font-weight:700;margin:6px 0 8px}
+  .content{white-space:pre-wrap;word-break:break-word;font-size:17px;line-height:1.75}
+  .del{background:none;color:var(--danger);padding:6px 4px;font-size:14px;font-weight:700}
+  .empty{color:var(--muted);text-align:center;padding:26px 0}
+  .notice{font-size:14px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+  .count{color:var(--muted);font-size:14px;margin-left:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>성경 쓰기</h1>
+  <p>일곱 명이 함께 쓰고, 서로의 글을 봅니다</p>
+</header>
+<main>
+  <section class="card">
+    <h2>오늘 쓴 글 올리기</h2>
+    <div class="row">
+      <div>
+        <label for="name">이름</label>
+        <input type="text" id="name" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="name">
+      </div>
+      <div>
+        <label for="passage">본문</label>
+        <input type="text" id="passage" maxlength="100" placeholder="예: 시편 1편 1-6절">
+      </div>
+    </div>
+    <label for="content">쓴 내용</label>
+    <textarea id="content" maxlength="20000" placeholder="성경 본문을 쓴 내용이나 묵상을 적어 주세요"></textarea>
+    <button class="primary" id="submit">글 올리기</button>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>함께 쓴 글 <span class="count" id="count"></span></h2>
+    <div class="chips" id="chips"></div>
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="본문이나 내용으로 찾기">
+      <button class="ghost small" id="refresh">새로고침</button>
+      <button class="ghost small" id="export">내려받기</button>
+    </div>
+    <div id="list"><p class="empty">글을 불러오는 중입니다…</p></div>
+  </section>
+
+  <p class="notice">이 링크를 아는 사람은 누구나 글을 보고 쓸 수 있어요.<br>
+  링크는 함께 쓰는 일곱 분에게만 보내 주세요.</p>
+</main>
+
+<script>
+"use strict";
+// 글 저장소: npoint.io 공개 JSON 저장소 (로그인 없음, 링크를 아는 사람만 접근)
+var STORE_URL = "https://api.npoint.io/552bcd49d104362b2f89";
+
+var entries = [];
+var filterName = "";
+var myIds = [];
+try { myIds = JSON.parse(localStorage.getItem("bibleWritingMyIds") || "[]"); } catch (e) { myIds = []; }
+
+var $ = function (id) { return document.getElementById(id); };
+var nameEl = $("name"), passageEl = $("passage"), contentEl = $("content"),
+    statusEl = $("status"), listEl = $("list"), chipsEl = $("chips"),
+    searchEl = $("search"), submitBtn = $("submit");
+
+try { nameEl.value = localStorage.getItem("bibleWritingName") || ""; } catch (e) {}
+
+function setStatus(msg, isErr) {
+  statusEl.textContent = msg || "";
+  statusEl.className = isErr ? "err" : "";
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function fmtDate(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) return "";
+  var days = ["일","월","화","수","목","금","토"];
+  return d.getFullYear() + "년 " + (d.getMonth()+1) + "월 " + d.getDate() + "일 (" +
+    days[d.getDay()] + ") " +
+    String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+function sortEntries(list) {
+  return list.slice().sort(function (a, b) {
+    return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+  });
+}
+function cacheLocal() {
+  try { localStorage.setItem("bibleWritingCache", JSON.stringify(entries)); } catch (e) {}
+}
+function loadCache() {
+  try {
+    var c = JSON.parse(localStorage.getItem("bibleWritingCache") || "[]");
+    if (Array.isArray(c)) { entries = sortEntries(c); render(); }
+  } catch (e) {}
+}
+
+function fetchEntries() {
+  return fetch(STORE_URL + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("불러오기 실패 (" + r.status + ")");
+      return r.json();
+    })
+    .then(function (data) {
+      var list = (data && Array.isArray(data.entries)) ? data.entries : [];
+      return list.filter(function (e) { return e && e.id && e.content; });
+    });
+}
+function saveEntries(list) {
+  return fetch(STORE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ entries: list })
+  }).then(function (r) {
+    if (!r.ok) throw new Error("저장 실패 (" + r.status + ")");
+    return r.json().catch(function () { return null; });
+  });
+}
+
+function refresh(showMsg) {
+  return fetchEntries().then(function (list) {
+    entries = sortEntries(list);
+    cacheLocal();
+    render();
+    if (showMsg) setStatus("새로 불러왔어요.");
+  }).catch(function () {
+    if (!entries.length) {
+      listEl.innerHTML = '<p class="empty">글을 불러오지 못했어요.<br>인터넷 연결을 확인하고 새로고침을 눌러 주세요.</p>';
+    }
+    setStatus("글을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.", true);
+  });
+}
+
+function render() {
+  // 이름별 모아보기 단추
+  var names = [];
+  entries.forEach(function (e) {
+    if (e.name && names.indexOf(e.name) === -1) names.push(e.name);
+  });
+  names.sort();
+  if (filterName && names.indexOf(filterName) === -1) filterName = "";
+  var chipsHtml = '<button class="chip small' + (!filterName ? " on" : "") +
+    '" data-name="">전체</button>';
+  names.forEach(function (n) {
+    chipsHtml += '<button class="chip small' + (filterName === n ? " on" : "") +
+      '" data-name="' + esc(n) + '">' + esc(n) + "</button>";
+  });
+  chipsEl.innerHTML = chipsHtml;
+  Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function (btn) {
+    btn.addEventListener("click", function () {
+      filterName = btn.getAttribute("data-name") || "";
+      render();
+    });
+  });
+
+  var q = searchEl.value.trim();
+  var shown = entries.filter(function (e) {
+    if (filterName && e.name !== filterName) return false;
+    if (q && (String(e.passage || "") + " " + String(e.content || "") +
+              " " + String(e.name || "")).indexOf(q) === -1) return false;
+    return true;
+  });
+  $("count").textContent = entries.length ? "모두 " + entries.length + "개" : "";
+
+  if (!shown.length) {
+    listEl.innerHTML = '<p class="empty">' +
+      (entries.length ? "조건에 맞는 글이 없어요." : "아직 올라온 글이 없어요.<br>첫 글을 올려 보세요.") +
+      "</p>";
+    return;
+  }
+  listEl.innerHTML = shown.map(function (e) {
+    var mine = myIds.indexOf(e.id) !== -1;
+    return '<article class="entry">' +
+      '<div class="meta"><span class="name">' + esc(e.name) + '</span>' +
+      '<span class="date">' + esc(fmtDate(e.createdAt)) + "</span></div>" +
+      (e.passage ? '<span class="passage">' + esc(e.passage) + "</span>" : "") +
+      '<div class="content">' + esc(e.content) + "</div>" +
+      (mine ? '<button class="del" data-del="' + esc(e.id) + '">내 글 지우기</button>' : "") +
+      "</article>";
+  }).join("");
+  Array.prototype.forEach.call(listEl.querySelectorAll("[data-del]"), function (btn) {
+    btn.addEventListener("click", function () { deleteEntry(btn.getAttribute("data-del")); });
+  });
+}
+
+function mergeById(base, extra) {
+  var seen = {}, out = [];
+  base.concat(extra).forEach(function (e) {
+    if (e && e.id && !seen[e.id]) { seen[e.id] = 1; out.push(e); }
+  });
+  return sortEntries(out);
+}
+
+submitBtn.addEventListener("click", function () {
+  var name = nameEl.value.trim();
+  var passage = passageEl.value.trim();
+  var content = contentEl.value.trim();
+  if (!name) { setStatus("이름을 적어 주세요.", true); nameEl.focus(); return; }
+  if (!content) { setStatus("쓴 내용을 적어 주세요.", true); contentEl.focus(); return; }
+  try { localStorage.setItem("bibleWritingName", name); } catch (e) {}
+
+  var entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
+    name: name, passage: passage, content: content,
+    createdAt: new Date().toISOString()
+  };
+  submitBtn.disabled = true;
+  setStatus("올리는 중입니다…");
+
+  var attempt = function (left) {
+    return fetchEntries().then(function (fresh) {
+      var merged = mergeById([entry], fresh);
+      return saveEntries(merged).then(function () { return fetchEntries(); })
+        .then(function (after) {
+          var ok = after.some(function (e) { return e.id === entry.id; });
+          if (!ok && left > 0) return attempt(left - 1);
+          if (!ok) throw new Error("저장 확인 실패");
+          entries = sortEntries(after);
+        });
+    });
+  };
+  attempt(2).then(function () {
+    myIds.push(entry.id);
+    try { localStorage.setItem("bibleWritingMyIds", JSON.stringify(myIds)); } catch (e) {}
+    cacheLocal();
+    passageEl.value = "";
+    contentEl.value = "";
+    filterName = "";
+    render();
+    setStatus("글이 올라갔어요.");
+    listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }).catch(function () {
+    setStatus("글을 올리지 못했어요. 내용은 그대로 두었으니 다시 눌러 주세요.", true);
+  }).then(function () { submitBtn.disabled = false; });
+});
+
+function deleteEntry(id) {
+  if (!confirm("이 글을 지울까요?")) return;
+  setStatus("지우는 중입니다…");
+  fetchEntries().then(function (fresh) {
+    var kept = fresh.filter(function (e) { return e.id !== id; });
+    return saveEntries(kept).then(function () { entries = sortEntries(kept); });
+  }).then(function () {
+    myIds = myIds.filter(function (x) { return x !== id; });
+    try { localStorage.setItem("bibleWritingMyIds", JSON.stringify(myIds)); } catch (e) {}
+    cacheLocal(); render(); setStatus("글을 지웠어요.");
+  }).catch(function () {
+    setStatus("글을 지우지 못했어요. 다시 시도해 주세요.", true);
+  });
+}
+
+$("refresh").addEventListener("click", function () { refresh(true); });
+searchEl.addEventListener("input", render);
+$("export").addEventListener("click", function () {
+  var text = entries.map(function (e) {
+    return "[" + fmtDate(e.createdAt) + "] " + e.name +
+      (e.passage ? " · " + e.passage : "") + "\n" + e.content;
+  }).join("\n\n---\n\n");
+  var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "성경쓰기.txt";
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+});
+
+loadCache();
+refresh(false);
+</script>
+</body>
+</html>
