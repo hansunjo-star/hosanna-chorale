@@ -169,8 +169,12 @@ var PSALM_VERSES = [
   8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,
   26,9,8,24,13,10,7,12,15,21,10,20,14,9,6
 ];
+// 쓰기는 시편 130~150편만 절 단위로 체크
+var WRITE_FIRST_PSALM = 130;
+var WRITE_LAST_PSALM = 150;
 var TOTAL_WRITE = 0;
-PSALM_VERSES.forEach(function (v) { TOTAL_WRITE += v; });
+PSALM_VERSES.slice(WRITE_FIRST_PSALM - 1, WRITE_LAST_PSALM)
+  .forEach(function (v) { TOTAL_WRITE += v; });
 
 var TOTAL_CHAPTERS = 0;
 CHART.forEach(function (t) {
@@ -183,7 +187,7 @@ var selected = NAMES[0];
 var mode = "read"; // 진도표 종류: "read" 또는 "write"
 var tab = "read"; // 보이는 화면: "read", "write", "prayer"
 var checks = {};   // { 이름: { read: {"책-장":1}, write: {...} } }
-var history = {};  // { 이름: { read: {"책-장":"2026-12-17"}, write: {...} } }
+var checkHistory = {};  // { 이름: { read: {"책-장":"2026-12-17"}, write: {...} } }
 var prayers = {};  // { 이름: "기도 제목" }
 var saveTimer = null;
 var saving = false;
@@ -226,17 +230,24 @@ function myMap() {
   return checks[selected][mode];
 }
 function renderNames() {
-  nameGridEl.innerHTML = NAMES.map(function (name) {
-    return '<button type="button" data-name="' + esc(name) + '"' +
-      (name === selected ? ' class="selected"' : "") + ">" + esc(name) + "</button>";
-  }).join("");
+  // 이름 버튼은 HTML에 있는 것을 그대로 쓰고 선택 표시만 바꿈
+  // (다시 그리면 붙여 둔 클릭 동작이 떨어져 나갈 수 있음)
+  var buttons = nameGridEl.querySelectorAll("button[data-name]");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].className =
+      buttons[i].getAttribute("data-name") === selected ? "selected" : "";
+  }
   readModeBtn.className = "read" + (tab === "read" ? " selected" : "");
   writeModeBtn.className = "write" + (tab === "write" ? " selected" : "");
   prayerModeBtn.className = "prayer" + (tab === "prayer" ? " selected" : "");
 }
+function isWriteKey(key) {
+  var m = key.match(/^시편-(\d+)-(\d+)$/);
+  return !!m && +m[1] >= WRITE_FIRST_PSALM && +m[1] <= WRITE_LAST_PSALM;
+}
 function validKeys(map) {
   return Object.keys(map).filter(function (k) {
-    return mode === "write" ? /^시편-\d+-\d+$/.test(k) : true;
+    return mode === "write" ? isWriteKey(k) : true;
   });
 }
 function renderSummary() {
@@ -309,8 +320,9 @@ function renderHistory() {
   var byDay = {}; // "날짜|mode" -> [키...]
   ["write", "read"].forEach(function (m) {
     var map = (checks[selected] && checks[selected][m]) || {};
-    var dates = (history[selected] && history[selected][m]) || {};
+    var dates = (checkHistory[selected] && checkHistory[selected][m]) || {};
     Object.keys(map).forEach(function (key) {
+      if (m === "write" && !isWriteKey(key)) return;
       var id = (dates[key] || "") + "|" + m;
       if (!byDay[id]) byDay[id] = [];
       byDay[id].push(key);
@@ -396,16 +408,13 @@ function renderChart() {
   renderSummary();
   var html = "";
   if (mode === "write") {
-    // 쓰기: 시편 150편을 절 단위로 체크
-    var books = [[1,41,"제1권"],[42,72,"제2권"],[73,89,"제3권"],[90,106,"제4권"],[107,150,"제5권"]];
+    // 쓰기: 시편 130~150편을 절 단위로 체크
     html += '<h2 class="testament">시편 쓰기</h2>';
-    books.forEach(function (range) {
-      html += '<h3 class="group">[' + range[2] + "] 시편 " + range[0] + "~" + range[1] + "편</h3>";
-      for (var psalm = range[0]; psalm <= range[1]; psalm++) {
-        html += sectionHtml("시편 " + psalm + "편", PSALM_VERSES[psalm - 1], "절", map,
-          "시편-" + psalm + "-");
-      }
-    });
+    html += '<h3 class="group">[시편] ' + WRITE_FIRST_PSALM + "~" + WRITE_LAST_PSALM + "편</h3>";
+    for (var psalm = WRITE_FIRST_PSALM; psalm <= WRITE_LAST_PSALM; psalm++) {
+      html += sectionHtml("시편 " + psalm + "편", PSALM_VERSES[psalm - 1], "절", map,
+        "시편-" + psalm + "-");
+    }
   } else {
     CHART.forEach(function (testament) {
       html += '<h2 class="testament">' + esc(testament[0]) + "</h2>";
@@ -457,7 +466,7 @@ function postData(data) {
 }
 function applyData(data) {
   checks = data.checks;
-  history = data.history;
+  checkHistory = data.history;
   prayers = data.prayers;
 }
 function refresh() {
@@ -480,7 +489,7 @@ function save() {
   var map = (checks[name] && checks[name][currentMode]) || {};
   Object.keys(map).forEach(function (k) { myChecks[k] = 1; });
   var myDates = {};
-  var dateMap = (history[name] && history[name][currentMode]) || {};
+  var dateMap = (checkHistory[name] && checkHistory[name][currentMode]) || {};
   Object.keys(dateMap).forEach(function (k) {
     if (myChecks[k]) myDates[k] = dateMap[k];
   });
@@ -534,16 +543,26 @@ function scheduleSave() {
   saveTimer = setTimeout(save, 700);
 }
 
-nameGridEl.addEventListener("click", function (event) {
-  var btn = event.target.closest("button[data-name]");
-  if (!btn) return;
+function selectName(name) {
+  if (NAMES.indexOf(name) < 0) return;
   if (typeof recognition !== "undefined" && recognition && listening) recognition.stop();
-  selected = btn.getAttribute("data-name");
+  selected = name;
   try { localStorage.setItem("bibleCheckName", selected); } catch (e) {}
-  setStatus("");
+  setStatus(selected + " 님 화면입니다.");
   render();
   refresh();
-});
+}
+// 이름 버튼마다 직접 클릭을 붙임 (위임 방식이 일부 브라우저에서 안 먹는 문제 방지)
+(function () {
+  var buttons = nameGridEl.querySelectorAll("button[data-name]");
+  for (var i = 0; i < buttons.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        selectName(btn.getAttribute("data-name"));
+      });
+    })(buttons[i]);
+  }
+})();
 readModeBtn.addEventListener("click", function () {
   mode = "read";
   tab = "read";
@@ -569,8 +588,15 @@ prayerModeBtn.addEventListener("click", function () {
 // 누른 칸만 그 자리에서 바꿉니다.
 var lastTapKey = "";
 var lastTapTime = 0;
+function closestButton(el, attr) {
+  while (el && el !== document) {
+    if (el.getAttribute && el.getAttribute(attr)) return el;
+    el = el.parentNode;
+  }
+  return null;
+}
 chartEl.addEventListener("click", function (event) {
-  var btn = event.target.closest("button[data-key]");
+  var btn = closestButton(event.target, "data-key");
   if (!btn) return;
   var key = btn.getAttribute("data-key");
   var tapId = selected + "|" + mode + "|" + key;
@@ -580,22 +606,25 @@ chartEl.addEventListener("click", function (event) {
   lastTapTime = now;
 
   var map = myMap();
-  if (!history[selected]) history[selected] = { read: {}, write: {} };
-  if (!history[selected][mode]) history[selected][mode] = {};
+  if (!checkHistory[selected]) checkHistory[selected] = { read: {}, write: {} };
+  if (!checkHistory[selected][mode]) checkHistory[selected][mode] = {};
   var checked;
   if (map[key]) {
     delete map[key];
-    delete history[selected][mode][key];
+    delete checkHistory[selected][mode][key];
     checked = false;
   } else {
     map[key] = 1;
-    history[selected][mode][key] = todayStr();
+    checkHistory[selected][mode][key] = todayStr();
     checked = true;
   }
   btn.className = checked ? "checked " + mode : "";
   btn.textContent = (checked ? "✓" : "") + key.split("-").pop();
 
-  var section = btn.closest("section.book");
+  var section = btn.parentNode;
+  while (section && !(section.className && (" " + section.className + " ").indexOf(" book ") >= 0)) {
+    section = section.parentNode;
+  }
   if (section) {
     var countEl = section.querySelector(".book-count");
     var doneInSection = section.querySelectorAll("button.checked").length;
