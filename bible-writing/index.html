@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#234636">
 <title>성경 읽기·쓰기 진도표</title>
 <style>
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
   body{margin:0;background:#f6f1e7;color:#2b2620;
     font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
     font-size:18px;line-height:1.5}
@@ -53,7 +54,7 @@
 <body>
 <header>
   <h1>성경 읽기·쓰기 진도표</h1>
-  <p>이름을 누르고, 읽거나 쓴 장의 네모칸을 눌러 체크하세요</p>
+  <p>이름을 누르고, 읽은 장이나 쓴 절의 네모칸을 눌러 체크하세요</p>
 </header>
 
 <div id="topbar"><div class="inner">
@@ -101,6 +102,22 @@ var CHART = [
     ["예언서", [["요한계시록",22]]]
   ]]
 ];
+
+// 시편 1~150편 각 편의 절 수 (총 2,461절)
+var PSALM_VERSES = [
+  6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,
+  11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,
+  24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,
+  11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,
+  8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,
+  12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,
+  16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,
+  48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,
+  8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,
+  26,9,8,24,13,10,7,12,15,21,10,20,14,9,6
+];
+var TOTAL_WRITE = 0;
+PSALM_VERSES.forEach(function (v) { TOTAL_WRITE += v; });
 
 var TOTAL_CHAPTERS = 0;
 CHART.forEach(function (t) {
@@ -150,36 +167,66 @@ function renderNames() {
   readModeBtn.className = "read" + (mode === "read" ? " selected" : "");
   writeModeBtn.className = "write" + (mode === "write" ? " selected" : "");
 }
+function validKeys(map) {
+  return Object.keys(map).filter(function (k) {
+    return mode === "write" ? /^시편-\d+-\d+$/.test(k) : true;
+  });
+}
+function renderSummary() {
+  var done = validKeys(myMap()).length;
+  var total = mode === "write" ? TOTAL_WRITE : TOTAL_CHAPTERS;
+  var unit = mode === "write" ? "절" : "장";
+  var percent = total ? Math.round(done / total * 100) : 0;
+  summaryEl.textContent = selected + " 님 " + (mode === "read" ? "읽기" : "쓰기") +
+    " " + done + " / " + total + unit + " (" + percent + "%)";
+}
+function boxesHtml(keyPrefix, count, map) {
+  var done = 0;
+  var boxes = "";
+  for (var i = 1; i <= count; i++) {
+    var key = keyPrefix + i;
+    var checked = !!map[key];
+    if (checked) done++;
+    boxes += '<button type="button" data-key="' + esc(key) + '"' +
+      (checked ? ' class="checked ' + mode + '"' : "") + ">" +
+      (checked ? "✓" : "") + i + "</button>";
+  }
+  return { html: boxes, done: done };
+}
+function sectionHtml(name, count, unit, map, keyPrefix) {
+  var b = boxesHtml(keyPrefix, count, map);
+  return '<section class="book"><div class="book-head">' +
+    '<span class="book-name">' + esc(name) + "</span>" +
+    '<span class="book-count" data-total="' + count + '" data-unit="' + unit + '">' +
+    b.done + " / " + count + unit + "</span></div>" +
+    '<div class="chapters">' + b.html + "</div></section>";
+}
 function renderChart() {
   var map = myMap();
-  var done = Object.keys(map).length;
-  var percent = TOTAL_CHAPTERS ? Math.round(done / TOTAL_CHAPTERS * 100) : 0;
-  summaryEl.textContent = selected + " 님 " + (mode === "read" ? "읽기" : "쓰기") +
-    " " + done + " / " + TOTAL_CHAPTERS + "장 (" + percent + "%)";
-
+  renderSummary();
   var html = "";
-  CHART.forEach(function (testament) {
-    html += '<h2 class="testament">' + esc(testament[0]) + "</h2>";
-    testament[1].forEach(function (group) {
-      html += '<h3 class="group">[' + esc(group[0]) + "] 전" + group[1].length + "권</h3>";
-      group[1].forEach(function (book) {
-        var bookDone = 0;
-        var boxes = "";
-        for (var ch = 1; ch <= book[1]; ch++) {
-          var key = book[0] + "-" + ch;
-          var checked = !!map[key];
-          if (checked) bookDone++;
-          boxes += '<button type="button" data-key="' + esc(key) + '"' +
-            (checked ? ' class="checked ' + mode + '"' : "") + ">" +
-            (checked ? "✓" : "") + ch + "</button>";
-        }
-        html += '<section class="book"><div class="book-head">' +
-          '<span class="book-name">' + esc(book[0]) + "</span>" +
-          '<span class="book-count">' + bookDone + " / " + book[1] + "장</span></div>" +
-          '<div class="chapters">' + boxes + "</div></section>";
+  if (mode === "write") {
+    // 쓰기: 시편 150편을 절 단위로 체크
+    var books = [[1,41,"제1권"],[42,72,"제2권"],[73,89,"제3권"],[90,106,"제4권"],[107,150,"제5권"]];
+    html += '<h2 class="testament">시편 쓰기</h2>';
+    books.forEach(function (range) {
+      html += '<h3 class="group">[' + range[2] + "] 시편 " + range[0] + "~" + range[1] + "편</h3>";
+      for (var psalm = range[0]; psalm <= range[1]; psalm++) {
+        html += sectionHtml("시편 " + psalm + "편", PSALM_VERSES[psalm - 1], "절", map,
+          "시편-" + psalm + "-");
+      }
+    });
+  } else {
+    CHART.forEach(function (testament) {
+      html += '<h2 class="testament">' + esc(testament[0]) + "</h2>";
+      testament[1].forEach(function (group) {
+        html += '<h3 class="group">[' + esc(group[0]) + "] 전" + group[1].length + "권</h3>";
+        group[1].forEach(function (book) {
+          html += sectionHtml(book[0], book[1], "장", map, book[0] + "-");
+        });
       });
     });
-  });
+  }
   chartEl.innerHTML = html;
 }
 function render() {
@@ -214,7 +261,10 @@ function save() {
   var currentMode = mode;
   var myChecks = {};
   var map = (checks[name] && checks[name][currentMode]) || {};
-  Object.keys(map).forEach(function (k) { myChecks[k] = 1; });
+  Object.keys(map).forEach(function (k) {
+    if (currentMode === "write" && !/^시편-\d+-\d+$/.test(k)) return;
+    myChecks[k] = 1;
+  });
 
   setStatus("저장하는 중입니다…");
   fetchChecks().then(function (fresh) {
@@ -273,14 +323,36 @@ writeModeBtn.addEventListener("click", function () {
   render();
   refresh();
 });
+// 터치 한 번이 두 번 눌린 것으로 감지돼 체크가 풀리는 것을 막음:
+// 같은 칸을 짧은 시간 안에 다시 누른 것은 무시하고, 화면 전체를 다시 그리지 않고
+// 누른 칸만 그 자리에서 바꿉니다.
+var lastTapKey = "";
+var lastTapTime = 0;
 chartEl.addEventListener("click", function (event) {
   var btn = event.target.closest("button[data-key]");
   if (!btn) return;
   var key = btn.getAttribute("data-key");
+  var tapId = selected + "|" + mode + "|" + key;
+  var now = Date.now();
+  if (tapId === lastTapKey && now - lastTapTime < 600) return;
+  lastTapKey = tapId;
+  lastTapTime = now;
+
   var map = myMap();
-  if (map[key]) delete map[key];
-  else map[key] = 1;
-  renderChart();
+  var checked;
+  if (map[key]) { delete map[key]; checked = false; }
+  else { map[key] = 1; checked = true; }
+  btn.className = checked ? "checked " + mode : "";
+  btn.textContent = (checked ? "✓" : "") + key.split("-").pop();
+
+  var section = btn.closest("section.book");
+  if (section) {
+    var countEl = section.querySelector(".book-count");
+    var doneInSection = section.querySelectorAll("button.checked").length;
+    countEl.textContent = doneInSection + " / " + countEl.getAttribute("data-total") +
+      countEl.getAttribute("data-unit");
+  }
+  renderSummary();
   scheduleSave();
 });
 
