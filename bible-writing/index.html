@@ -4,80 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#234636">
-<title>성경 읽기 체크</title>
+<title>성경 읽기·쓰기 진도표</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#f6f1e7;color:#2b2620;
     font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
-    font-size:19px;line-height:1.55}
-  header{background:#234636;color:#f7f2e4;padding:26px 20px 22px;text-align:center}
-  header h1{margin:0;font-size:32px}
-  header p{margin:8px 0 0;color:#d8e2d2;font-size:16px}
-  main{max-width:620px;margin:0 auto;padding:18px 14px 50px}
-  .card{background:#fffdf8;border:1px solid #e3d9c6;border-radius:18px;
-    padding:22px 18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(60,45,20,.06)}
-  label{display:block;font-weight:800;margin:0 0 7px;font-size:18px}
-  label.second{margin-top:20px}
-  input{width:100%;border:2px solid #e3d9c6;border-radius:12px;
-    padding:15px;font-size:20px;font-family:inherit;background:#fff;color:#2b2620}
-  input:focus{outline:3px solid #9db8a8;border-color:#2f5d47}
-  button{width:100%;border:0;border-radius:14px;margin-top:24px;padding:18px;
-    background:#234636;color:#fff;font-size:23px;font-weight:800;
+    font-size:18px;line-height:1.5}
+  header{background:#234636;color:#f7f2e4;padding:22px 20px 18px;text-align:center}
+  header h1{margin:0;font-size:30px}
+  header p{margin:6px 0 0;color:#d8e2d2;font-size:16px}
+  #topbar{position:sticky;top:0;z-index:10;background:#f6f1e7;
+    padding:10px 12px;border-bottom:1px solid #e3d9c6}
+  #topbar .inner{max-width:680px;margin:0 auto}
+  #nameGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  #nameGrid button{border:2px solid #cdbfa4;background:#fffdf8;color:#2b2620;
+    border-radius:13px;padding:13px 2px;font-size:19px;font-weight:800;
     font-family:inherit;cursor:pointer}
-  button:disabled{opacity:.55}
-  #status{min-height:30px;margin:14px 2px 0;text-align:center;
-    color:#2f5d47;font-weight:800}
+  #nameGrid button.selected{background:#234636;border-color:#234636;color:#fff}
+  #modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  #modeGrid button{border:2px solid #cdbfa4;background:#fffdf8;color:#2b2620;
+    border-radius:13px;padding:12px 2px;font-size:20px;font-weight:800;
+    font-family:inherit;cursor:pointer}
+  #modeGrid button.selected.read{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+  #modeGrid button.selected.write{background:#8a6420;border-color:#8a6420;color:#fff}
+  #summary{max-width:680px;margin:12px auto 0;padding:0 14px;
+    font-size:19px;font-weight:800;color:#234636;text-align:center}
+  #status{min-height:26px;margin:4px auto 0;padding:0 14px;text-align:center;
+    color:#2f5d47;font-weight:800;font-size:16px}
   #status.err{color:#b23a2e}
-  h2{margin:0 0 8px;color:#234636;font-size:24px}
-  .record{padding:16px 2px;border-top:1px solid #e3d9c6}
-  .record:first-of-type{border-top:0}
-  .line{font-size:21px;font-weight:800}
-  .check{color:#2f7d4f}
-  .date{margin-top:3px;color:#7a6f60;font-size:15px}
-  .empty{padding:28px 0;text-align:center;color:#7a6f60}
-  .notice{text-align:center;color:#7a6f60;font-size:14px;line-height:1.7}
+  main{max-width:680px;margin:0 auto;padding:6px 12px 50px}
+  .testament{margin:26px 2px 4px;font-size:26px;color:#234636}
+  .group{margin:20px 2px 10px;font-size:21px;color:#234636}
+  .book{background:#fffdf8;border:1px solid #e3d9c6;border-radius:14px;
+    padding:13px 13px 15px;margin-bottom:10px}
+  .book-head{display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:10px}
+  .book-name{font-size:20px;font-weight:800}
+  .book-count{color:#7a6f60;font-size:15px;font-weight:700}
+  .chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+  .chapters button{border:2px solid #cdbfa4;background:#fff;color:#2b2620;
+    border-radius:9px;padding:11px 0;font-size:17px;font-weight:700;
+    font-family:inherit;cursor:pointer}
+  .chapters button.checked.read{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+  .chapters button.checked.write{background:#8a6420;border-color:#8a6420;color:#fff}
+  .notice{text-align:center;color:#7a6f60;font-size:14px;line-height:1.7;margin-top:26px}
 </style>
 </head>
 <body>
 <header>
-  <h1>성경 읽기 체크</h1>
-  <p>일곱 명이 읽은 것을 서로 확인해요</p>
+  <h1>성경 읽기·쓰기 진도표</h1>
+  <p>이름을 누르고, 읽거나 쓴 장의 네모칸을 눌러 체크하세요</p>
 </header>
 
-<main>
-  <section class="card">
-    <label for="name">이름</label>
-    <input type="text" id="name" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="name">
+<div id="topbar"><div class="inner">
+  <div id="nameGrid" role="group" aria-label="이름 선택"></div>
+  <div id="modeGrid" role="group" aria-label="읽기 쓰기 선택">
+    <button type="button" id="readMode" class="read">읽기 진도표</button>
+    <button type="button" id="writeMode" class="write">쓰기 진도표</button>
+  </div>
+</div></div>
 
-    <label class="second" for="passage">오늘 읽은 본문</label>
-    <input type="text" id="passage" maxlength="100" placeholder="예: 시편 1편">
+<p id="summary"></p>
+<p id="status" role="status"></p>
 
-    <button type="button" id="submit">✓ 읽었어요</button>
-    <p id="status" role="status"></p>
-  </section>
+<main id="chart"></main>
 
-  <section class="card">
-    <h2>읽은 기록</h2>
-    <div id="list"><p class="empty">기록을 불러오는 중입니다…</p></div>
-  </section>
-
-  <p class="notice">이 링크를 아는 사람은 누구나 보고 체크할 수 있어요.<br>
-  링크는 함께 읽는 일곱 분에게만 보내 주세요.</p>
-</main>
+<p class="notice">이 링크를 아는 사람은 누구나 보고 체크할 수 있어요.<br>
+링크는 함께 읽고 쓰는 일곱 분에게만 보내 주세요.</p>
 
 <script>
 "use strict";
-// 체크 기록 저장소: npoint.io 공개 JSON 저장소
+// 체크 저장소: npoint.io 공개 JSON 저장소
 var STORE_URL = "https://api.npoint.io/552bcd49d104362b2f89";
-var records = [];
+var NAMES = ["조한선", "전운주", "이문주", "원미래", "최정희", "김재희", "김정현"];
 
-var nameEl = document.getElementById("name");
-var passageEl = document.getElementById("passage");
-var submitBtn = document.getElementById("submit");
+// [구분, [[책 이름, 장 수], ...]]
+var CHART = [
+  ["구약", [
+    ["모세오경", [["창세기",50],["출애굽기",40],["레위기",27],["민수기",36],["신명기",34]]],
+    ["역사서", [["여호수아",24],["사사기",21],["룻기",4],["사무엘상",31],["사무엘하",24],
+      ["열왕기상",22],["열왕기하",25],["역대상",29],["역대하",36],["에스라",10],
+      ["느헤미야",13],["에스더",10]]],
+    ["시가서", [["욥기",42],["시편",150],["잠언",31],["전도서",12],["아가",8]]],
+    ["대선지서", [["이사야",66],["예레미야",52],["예레미야애가",5],["에스겔",48],["다니엘",12]]],
+    ["소선지서", [["호세아",14],["요엘",3],["아모스",9],["오바댜",1],["요나",4],["미가",7],
+      ["나훔",3],["하박국",3],["스바냐",3],["학개",2],["스가랴",14],["말라기",4]]]
+  ]],
+  ["신약", [
+    ["복음서", [["마태복음",28],["마가복음",16],["누가복음",24],["요한복음",21]]],
+    ["역사서", [["사도행전",28]]],
+    ["바울서신", [["로마서",16],["고린도전서",16],["고린도후서",13],["갈라디아서",6],
+      ["에베소서",6],["빌립보서",4],["골로새서",4],["데살로니가전서",5],["데살로니가후서",3],
+      ["디모데전서",6],["디모데후서",4],["디도서",3],["빌레몬서",1],["히브리서",13]]],
+    ["공동서신", [["야고보서",5],["베드로전서",5],["베드로후서",3],["요한일서",5],
+      ["요한이서",1],["요한삼서",1],["유다서",1]]],
+    ["예언서", [["요한계시록",22]]]
+  ]]
+];
+
+var TOTAL_CHAPTERS = 0;
+CHART.forEach(function (t) {
+  t[1].forEach(function (g) {
+    g[1].forEach(function (b) { TOTAL_CHAPTERS += b[1]; });
+  });
+});
+
+var selected = NAMES[0];
+var mode = "read"; // "read" 또는 "write"
+var checks = {};   // { 이름: { read: {"책-장":1}, write: {...} } }
+var saveTimer = null;
+var saving = false;
+var saveAgain = false;
+
+var nameGridEl = document.getElementById("nameGrid");
+var readModeBtn = document.getElementById("readMode");
+var writeModeBtn = document.getElementById("writeMode");
+var summaryEl = document.getElementById("summary");
 var statusEl = document.getElementById("status");
-var listEl = document.getElementById("list");
+var chartEl = document.getElementById("chart");
 
-try { nameEl.value = localStorage.getItem("bibleReadingName") || ""; } catch (e) {}
+try {
+  var savedName = localStorage.getItem("bibleCheckName");
+  if (NAMES.indexOf(savedName) >= 0) selected = savedName;
+} catch (e) {}
 
 function setStatus(message, isError) {
   statusEl.textContent = message || "";
@@ -88,121 +137,154 @@ function esc(value) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function fmtDate(iso) {
-  var d = new Date(iso);
-  if (isNaN(d)) return "";
-  var days = ["일", "월", "화", "수", "목", "금", "토"];
-  return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() +
-    "일 (" + days[d.getDay()] + ")";
+function myMap() {
+  if (!checks[selected]) checks[selected] = { read: {}, write: {} };
+  if (!checks[selected][mode]) checks[selected][mode] = {};
+  return checks[selected][mode];
 }
-function sortRecords(list) {
-  return list.slice().sort(function (a, b) {
-    return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+function renderNames() {
+  nameGridEl.innerHTML = NAMES.map(function (name) {
+    return '<button type="button" data-name="' + esc(name) + '"' +
+      (name === selected ? ' class="selected"' : "") + ">" + esc(name) + "</button>";
+  }).join("");
+  readModeBtn.className = "read" + (mode === "read" ? " selected" : "");
+  writeModeBtn.className = "write" + (mode === "write" ? " selected" : "");
+}
+function renderChart() {
+  var map = myMap();
+  var done = Object.keys(map).length;
+  var percent = TOTAL_CHAPTERS ? Math.round(done / TOTAL_CHAPTERS * 100) : 0;
+  summaryEl.textContent = selected + " 님 " + (mode === "read" ? "읽기" : "쓰기") +
+    " " + done + " / " + TOTAL_CHAPTERS + "장 (" + percent + "%)";
+
+  var html = "";
+  CHART.forEach(function (testament) {
+    html += '<h2 class="testament">' + esc(testament[0]) + "</h2>";
+    testament[1].forEach(function (group) {
+      html += '<h3 class="group">[' + esc(group[0]) + "] 전" + group[1].length + "권</h3>";
+      group[1].forEach(function (book) {
+        var bookDone = 0;
+        var boxes = "";
+        for (var ch = 1; ch <= book[1]; ch++) {
+          var key = book[0] + "-" + ch;
+          var checked = !!map[key];
+          if (checked) bookDone++;
+          boxes += '<button type="button" data-key="' + esc(key) + '"' +
+            (checked ? ' class="checked ' + mode + '"' : "") + ">" +
+            (checked ? "✓" : "") + ch + "</button>";
+        }
+        html += '<section class="book"><div class="book-head">' +
+          '<span class="book-name">' + esc(book[0]) + "</span>" +
+          '<span class="book-count">' + bookDone + " / " + book[1] + "장</span></div>" +
+          '<div class="chapters">' + boxes + "</div></section>";
+      });
+    });
   });
+  chartEl.innerHTML = html;
 }
 function render() {
-  if (!records.length) {
-    listEl.innerHTML = '<p class="empty">아직 체크한 기록이 없어요.</p>';
-    return;
-  }
-  listEl.innerHTML = records.map(function (r) {
-    return '<div class="record">' +
-      '<div class="line"><span class="check">✓</span> ' + esc(r.name) +
-      ' <span aria-hidden="true">—</span> ' + esc(r.passage) + '</div>' +
-      '<div class="date">' + esc(fmtDate(r.createdAt)) + '</div>' +
-      '</div>';
-  }).join("");
+  renderNames();
+  renderChart();
 }
-function fetchRecords() {
+
+function fetchChecks() {
   return fetch(STORE_URL + "?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error("불러오기 실패");
       return r.json();
     })
     .then(function (data) {
-      var list = data && Array.isArray(data.entries) ? data.entries : [];
-      return sortRecords(list.filter(function (r) {
-        return r && r.id && r.name && r.passage;
-      }));
+      return data && data.checks && typeof data.checks === "object" ? data.checks : {};
     });
-}
-function saveRecords(list) {
-  return fetch(STORE_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ entries: list })
-  }).then(function (r) {
-    if (!r.ok) throw new Error("저장 실패");
-  });
-}
-function mergeById(first, rest) {
-  var seen = {}, out = [];
-  first.concat(rest).forEach(function (r) {
-    if (r && r.id && !seen[r.id]) {
-      seen[r.id] = true;
-      out.push(r);
-    }
-  });
-  return sortRecords(out);
 }
 function refresh() {
-  return fetchRecords().then(function (list) {
-    records = list;
+  return fetchChecks().then(function (fresh) {
+    checks = fresh;
     render();
   }).catch(function () {
-    listEl.innerHTML = '<p class="empty">기록을 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</p>';
+    setStatus("기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", true);
   });
 }
 
-submitBtn.addEventListener("click", function () {
-  var name = nameEl.value.trim();
-  var passage = passageEl.value.trim();
-  if (!name) {
-    setStatus("이름을 적어 주세요.", true);
-    nameEl.focus();
-    return;
-  }
-  if (!passage) {
-    setStatus("오늘 읽은 본문을 적어 주세요.", true);
-    passageEl.focus();
-    return;
-  }
+// 내 이름·현재 진도표만 최신 저장본에 덮어써서, 다른 사람 체크를 지우지 않게 저장
+function save() {
+  if (saving) { saveAgain = true; return; }
+  saving = true;
+  var name = selected;
+  var currentMode = mode;
+  var myChecks = {};
+  var map = (checks[name] && checks[name][currentMode]) || {};
+  Object.keys(map).forEach(function (k) { myChecks[k] = 1; });
 
-  try { localStorage.setItem("bibleReadingName", name); } catch (e) {}
-  var record = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
-    name: name,
-    passage: passage,
-    createdAt: new Date().toISOString()
-  };
-
-  submitBtn.disabled = true;
-  setStatus("체크하는 중입니다…");
-
-  function attempt(left) {
-    return fetchRecords().then(function (fresh) {
-      return saveRecords(mergeById([record], fresh))
-        .then(fetchRecords)
-        .then(function (after) {
-          var saved = after.some(function (r) { return r.id === record.id; });
-          if (!saved && left > 0) return attempt(left - 1);
-          if (!saved) throw new Error("저장 확인 실패");
-          records = after;
-        });
+  setStatus("저장하는 중입니다…");
+  fetchChecks().then(function (fresh) {
+    if (!fresh[name]) fresh[name] = { read: {}, write: {} };
+    fresh[name][currentMode] = myChecks;
+    return fetch(STORE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ checks: fresh })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("저장 실패");
+      return fetchChecks();
+    }).then(function (after) {
+      var savedMap = (after[name] && after[name][currentMode]) || {};
+      var ok = Object.keys(myChecks).every(function (k) { return savedMap[k]; }) &&
+        Object.keys(savedMap).length === Object.keys(myChecks).length;
+      if (!ok) throw new Error("저장 확인 실패");
+      checks = after;
+      setStatus("저장했어요.");
     });
-  }
-
-  attempt(2).then(function () {
-    passageEl.value = "";
-    render();
-    setStatus("읽은 것으로 체크했어요.");
   }).catch(function () {
-    setStatus("체크하지 못했어요. 다시 눌러 주세요.", true);
+    setStatus("저장하지 못했어요. 네모칸을 다시 눌러 주세요.", true);
   }).then(function () {
-    submitBtn.disabled = false;
+    saving = false;
+    if (saveAgain) {
+      saveAgain = false;
+      save();
+    } else {
+      render();
+    }
   });
+}
+function scheduleSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 700);
+}
+
+nameGridEl.addEventListener("click", function (event) {
+  var btn = event.target.closest("button[data-name]");
+  if (!btn) return;
+  selected = btn.getAttribute("data-name");
+  try { localStorage.setItem("bibleCheckName", selected); } catch (e) {}
+  setStatus("");
+  render();
+  refresh();
+});
+readModeBtn.addEventListener("click", function () {
+  mode = "read";
+  setStatus("");
+  render();
+  refresh();
+});
+writeModeBtn.addEventListener("click", function () {
+  mode = "write";
+  setStatus("");
+  render();
+  refresh();
+});
+chartEl.addEventListener("click", function (event) {
+  var btn = event.target.closest("button[data-key]");
+  if (!btn) return;
+  var key = btn.getAttribute("data-key");
+  var map = myMap();
+  if (map[key]) delete map[key];
+  else map[key] = 1;
+  renderChart();
+  scheduleSave();
 });
 
+render();
 refresh();
 </script>
 </body>
