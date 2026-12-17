@@ -75,6 +75,13 @@
     font-size:19px;font-weight:800;font-family:inherit;cursor:pointer}
   #prayerSaveBtn{background:#234636;color:#fff}
   .prayer-note{margin:8px 0 0;color:#7a6f60;font-size:15px;line-height:1.6}
+  #prayerAllCard{margin-top:12px}
+  .prayer-all-item{border-top:1px solid #e3d9c6;padding:12px 0 4px}
+  .prayer-all-item:first-child{border-top:none;padding-top:2px}
+  .prayer-all-name{margin:0 0 4px;font-size:19px;font-weight:800;color:#5b4a8a}
+  .prayer-all-text{margin:0 0 8px;font-size:18px;line-height:1.6;white-space:pre-wrap;
+    word-break:break-word}
+  .prayer-all-empty{margin:0 0 8px;color:#7a6f60;font-size:16px}
   .notice{text-align:center;color:#7a6f60;font-size:14px;line-height:1.7;margin-top:26px}
 </style>
 </head>
@@ -114,6 +121,10 @@
       <button type="button" id="prayerSaveBtn">기도 제목 저장</button>
     </div>
     <p class="prayer-note">칸을 눌러 직접 적어 주세요. 다 되면 저장을 눌러 주세요.</p>
+  </div>
+  <div class="prayer-card" id="prayerAllCard">
+    <h2>모두의 기도 제목</h2>
+    <div id="prayerAllList"></div>
   </div>
 </section>
 
@@ -207,6 +218,7 @@ var historyEl = document.getElementById("history");
 var prayerTitleEl = document.getElementById("prayerTitle");
 var prayerTextEl = document.getElementById("prayerText");
 var prayerSaveBtn = document.getElementById("prayerSaveBtn");
+var prayerAllListEl = document.getElementById("prayerAllList");
 var prayerFor = "";
 var prayerDirty = false;
 
@@ -382,6 +394,20 @@ function syncPrayer() {
     prayerTextEl.value = prayers[selected] || "";
   }
 }
+function renderPrayerAll() {
+  // 일곱 명 전원의 기도 제목을 이름별로 모아 보여줌
+  var html = "";
+  NAMES.forEach(function (name) {
+    var text = (prayers[name] || "").trim();
+    html += '<div class="prayer-all-item">' +
+      '<p class="prayer-all-name">' + esc(name) + " 님</p>" +
+      (text
+        ? '<p class="prayer-all-text">' + esc(text) + "</p>"
+        : '<p class="prayer-all-empty">아직 없어요</p>') +
+      "</div>";
+  });
+  prayerAllListEl.innerHTML = html;
+}
 function boxesHtml(keyPrefix, count, map) {
   var done = 0;
   var boxes = "";
@@ -437,6 +463,7 @@ function render() {
   prayerSectionEl.hidden = !prayerTab;
   renderHistory();
   syncPrayer();
+  renderPrayerAll();
   renderChart();
 }
 
