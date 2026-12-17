@@ -22,12 +22,14 @@
     border-radius:13px;padding:13px 2px;font-size:19px;font-weight:800;
     font-family:inherit;cursor:pointer}
   #nameGrid button.selected{background:#234636;border-color:#234636;color:#fff}
-  #modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  #modeGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+  [hidden]{display:none !important}
   #modeGrid button{border:2px solid #cdbfa4;background:#fffdf8;color:#2b2620;
-    border-radius:13px;padding:12px 2px;font-size:20px;font-weight:800;
+    border-radius:13px;padding:12px 2px;font-size:18px;font-weight:800;
     font-family:inherit;cursor:pointer}
   #modeGrid button.selected.read{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
   #modeGrid button.selected.write{background:#8a6420;border-color:#8a6420;color:#fff}
+  #modeGrid button.selected.prayer{background:#5b4a8a;border-color:#5b4a8a;color:#fff}
   #summary{max-width:680px;margin:12px auto 0;padding:0 14px;
     font-size:19px;font-weight:800;color:#234636;text-align:center}
   #status{min-height:26px;margin:4px auto 0;padding:0 14px;text-align:center;
@@ -87,9 +89,10 @@
 
 <div id="topbar"><div class="inner">
   <div id="nameGrid" role="group" aria-label="이름 선택"></div>
-  <div id="modeGrid" role="group" aria-label="읽기 쓰기 선택">
-    <button type="button" id="readMode" class="read">읽기 진도표</button>
-    <button type="button" id="writeMode" class="write">쓰기 진도표</button>
+  <div id="modeGrid" role="group" aria-label="성경 읽기 쓰기 기도 제목 선택">
+    <button type="button" id="readMode" class="read">성경 읽기</button>
+    <button type="button" id="writeMode" class="write">성경 쓰기</button>
+    <button type="button" id="prayerMode" class="prayer">기도 제목</button>
   </div>
 </div></div>
 
@@ -98,7 +101,7 @@
 
 <section id="history" aria-label="주간 기록"></section>
 
-<section id="prayer" aria-label="기도 제목">
+<section id="prayer" aria-label="기도 제목" hidden>
   <div class="prayer-card">
     <h2 id="prayerTitle">기도 제목</h2>
     <textarea id="prayerText" rows="4" placeholder="기도 제목을 적어 주세요"></textarea>
@@ -169,7 +172,8 @@ CHART.forEach(function (t) {
 });
 
 var selected = NAMES[0];
-var mode = "read"; // "read" 또는 "write"
+var mode = "read"; // 진도표 종류: "read" 또는 "write"
+var tab = "read"; // 보이는 화면: "read", "write", "prayer"
 var checks = {};   // { 이름: { read: {"책-장":1}, write: {...} } }
 var history = {};  // { 이름: { read: {"책-장":"2026-12-17"}, write: {...} } }
 var prayers = {};  // { 이름: "기도 제목" }
@@ -180,6 +184,8 @@ var saveAgain = false;
 var nameGridEl = document.getElementById("nameGrid");
 var readModeBtn = document.getElementById("readMode");
 var writeModeBtn = document.getElementById("writeMode");
+var prayerModeBtn = document.getElementById("prayerMode");
+var prayerSectionEl = document.getElementById("prayer");
 var summaryEl = document.getElementById("summary");
 var statusEl = document.getElementById("status");
 var chartEl = document.getElementById("chart");
@@ -216,8 +222,9 @@ function renderNames() {
     return '<button type="button" data-name="' + esc(name) + '"' +
       (name === selected ? ' class="selected"' : "") + ">" + esc(name) + "</button>";
   }).join("");
-  readModeBtn.className = "read" + (mode === "read" ? " selected" : "");
-  writeModeBtn.className = "write" + (mode === "write" ? " selected" : "");
+  readModeBtn.className = "read" + (tab === "read" ? " selected" : "");
+  writeModeBtn.className = "write" + (tab === "write" ? " selected" : "");
+  prayerModeBtn.className = "prayer" + (tab === "prayer" ? " selected" : "");
 }
 function validKeys(map) {
   return Object.keys(map).filter(function (k) {
@@ -406,6 +413,11 @@ function renderChart() {
 }
 function render() {
   renderNames();
+  var prayerTab = tab === "prayer";
+  summaryEl.hidden = prayerTab;
+  historyEl.hidden = prayerTab;
+  chartEl.hidden = prayerTab;
+  prayerSectionEl.hidden = !prayerTab;
   renderHistory();
   syncPrayer();
   renderChart();
@@ -526,12 +538,20 @@ nameGridEl.addEventListener("click", function (event) {
 });
 readModeBtn.addEventListener("click", function () {
   mode = "read";
+  tab = "read";
   setStatus("");
   render();
   refresh();
 });
 writeModeBtn.addEventListener("click", function () {
   mode = "write";
+  tab = "write";
+  setStatus("");
+  render();
+  refresh();
+});
+prayerModeBtn.addEventListener("click", function () {
+  tab = "prayer";
   setStatus("");
   render();
   refresh();
