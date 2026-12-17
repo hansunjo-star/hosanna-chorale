@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d3b2e"><title>평광교회 호산나 찬양대</title>
+<meta name="theme-color" content="#0d3b2e"><title>평광교회 호산나 찬양대</title><!-- inline-player-below-card-v2 -->
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#f7f4ec;color:#1c2a24}
 header{background:#0d3b2e;color:#fff;padding:28px 18px 20px}header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.85;font-size:14px;line-height:1.6}
@@ -15,7 +15,7 @@ input[type=search]{flex:1;min-width:160px;padding:10px 14px;border:1px solid #cb
 .head img{width:112px;height:63px;object-fit:cover;border-radius:8px;background:#234;flex:none}
 .head h3{margin:0 0 4px;font-size:16px}.meta{color:#5a6a61;font-size:13px;line-height:1.5}
 .dur{margin-left:auto;color:#5a6a61;font-size:13px;white-space:nowrap}
-.player{padding:0 10px 12px}
+.player-slot:empty{display:none}.player{padding:0 10px 12px}
 .player video,.player iframe{width:100%;aspect-ratio:16/9;display:block;border:0;border-radius:10px;background:#000}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 footer{color:#5a6a61;font-size:13px;line-height:1.7;padding:10px 4px}
@@ -71,9 +71,11 @@ TRACKS.forEach((t,i)=>{
   head.querySelector('.dur').textContent=t.dur||'';
   head.onclick=()=>{
     if(i===current){togglePlay();return;}
-    queue=filtered();qi=queue.indexOf(i);play(i,{scroll:true});
+    queue=filtered();qi=queue.indexOf(i);
+    play(i,{anchor:head,anchorTop:head.getBoundingClientRect().top});
   };
-  c.appendChild(head);$('list').appendChild(c);cards.push(c);
+  const slot=document.createElement('div');slot.className='player-slot';
+  c.append(head,slot);$('list').appendChild(c);cards.push(c);
 });
 ['전체','2026','2025','2024','2023','2022'].forEach(y=>{
   const b=document.createElement('button');b.type='button';
@@ -134,7 +136,7 @@ function pauseBoth(){
 }
 function togglePlay(){
   const t=cur();if(!t)return;
-  if(t.yt){cards[current].scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(t.yt){return;}
   if(document.hidden||backgroundMode){
     if(audio.paused){audio.muted=false;audio.play().catch(()=>{})}else audio.pause();
   }else if(video.paused){video.play().catch(()=>{})}
@@ -146,7 +148,13 @@ function play(i,opts){
   if(current>=0&&cards[current])cards[current].classList.remove('playing');
   current=i;endedGuard='';audioFallback=false;
   const card=cards[i];card.classList.add('playing');
-  card.appendChild(playerWrap);
+  card.querySelector('.player-slot').appendChild(playerWrap);
+  // 클릭한 곡 제목/썸네일이 있던 자리를 그대로 유지한다 (맨 위로 이동 금지).
+  // 이전 곡 플레이어가 접히며 생기는 밀림만큼만 스크롤을 되돌린다.
+  if(opts.anchor&&opts.anchorTop!=null&&!document.hidden){
+    const delta=opts.anchor.getBoundingClientRect().top-opts.anchorTop;
+    if(delta)window.scrollBy(0,delta);
+  }
   setMeta(t);
   if(t.yt){
     pauseMediaOnly();
@@ -171,8 +179,11 @@ function play(i,opts){
     }
     setPlaybackState('playing');
   }
-  if(opts.scroll&&!document.hidden){
-    requestAnimationFrame(()=>card.scrollIntoView({behavior:'smooth',block:'start'}));
+  if(opts.reveal&&!document.hidden){
+    requestAnimationFrame(()=>{
+      const r=card.getBoundingClientRect();
+      if(r.bottom<0||r.top>innerHeight)card.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
   }
 }
 function pauseMediaOnly(){
@@ -248,11 +259,11 @@ function step(d,opts){
   const wasVisible=current>=0&&cards[current]&&
     cards[current].getBoundingClientRect().bottom>0&&
     cards[current].getBoundingClientRect().top<innerHeight;
-  play(queue[qi],{background:bg,scroll:!bg&&(opts.fromEnded?wasVisible:true)});
+  play(queue[qi],{background:bg,reveal:!bg&&!(opts.fromEnded&&wasVisible)});
 }
 prevBtn.onclick=()=>step(-1);
 nextBtn.onclick=()=>step(1);
-$('all').onclick=()=>{queue=filtered();qi=0;if(queue.length)play(queue[0],{scroll:true})};
+$('all').onclick=()=>{queue=filtered();qi=0;if(queue.length)play(queue[0],{reveal:true})};
 $('cont').onclick=e=>{continuous=!continuous;e.target.classList.toggle('on',continuous)};
 $('shuf').onclick=e=>{shuffle=!shuffle;e.target.classList.toggle('on',shuffle)};
 
