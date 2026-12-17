@@ -70,12 +70,9 @@
   #prayerText{width:100%;border:2px solid #cdbfa4;border-radius:11px;background:#fff;
     padding:12px;font-size:18px;line-height:1.55;font-family:inherit;color:#2b2620;
     resize:vertical}
-  .prayer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .prayer-buttons{display:grid;grid-template-columns:1fr;gap:8px;margin-top:9px}
   .prayer-buttons button{border:2px solid #234636;border-radius:12px;padding:13px 4px;
     font-size:19px;font-weight:800;font-family:inherit;cursor:pointer}
-  #micBtn{background:#fffdf8;color:#234636}
-  #micBtn.listening{background:#b23a2e;border-color:#b23a2e;color:#fff}
-  #micBtn:disabled{border-color:#cdbfa4;color:#a99c86;cursor:default}
   #prayerSaveBtn{background:#234636;color:#fff}
   .prayer-note{margin:8px 0 0;color:#7a6f60;font-size:15px;line-height:1.6}
   .notice{text-align:center;color:#7a6f60;font-size:14px;line-height:1.7;margin-top:26px}
@@ -114,10 +111,9 @@
     <h2 id="prayerTitle">기도 제목</h2>
     <textarea id="prayerText" rows="4" placeholder="기도 제목을 적어 주세요"></textarea>
     <div class="prayer-buttons">
-      <button type="button" id="micBtn">🎤 말로 쓰기</button>
       <button type="button" id="prayerSaveBtn">기도 제목 저장</button>
     </div>
-    <p class="prayer-note" id="prayerNote">말로 쓰기를 누르고 말씀하시면 받아적어져요. 다 되면 저장을 눌러 주세요.</p>
+    <p class="prayer-note">칸을 눌러 직접 적어 주세요. 다 되면 저장을 눌러 주세요.</p>
   </div>
 </section>
 
@@ -192,6 +188,12 @@ var prayers = {};  // { 이름: "기도 제목" }
 var saveTimer = null;
 var saving = false;
 var saveAgain = false;
+var prayerSaving = false;
+// 아직 서버에 저장되지 않은 체크 변경: {"이름|read": {"책-장": {checked:true, date:"..."}}}
+// 불러오기/저장이 늦게 끝나도 이 변경을 덮어쓰지 않고 위에 다시 얹습니다.
+var pendingChanges = {};
+var dataGen = 0;      // 저장이 끝날 때마다 증가 (늦게 도착한 옛 불러오기 결과 버리기용)
+var refreshSeq = 0;   // 가장 최근 불러오기만 적용
 
 var nameGridEl = document.getElementById("nameGrid");
 var readModeBtn = document.getElementById("readMode");
@@ -204,9 +206,7 @@ var chartEl = document.getElementById("chart");
 var historyEl = document.getElementById("history");
 var prayerTitleEl = document.getElementById("prayerTitle");
 var prayerTextEl = document.getElementById("prayerText");
-var micBtn = document.getElementById("micBtn");
 var prayerSaveBtn = document.getElementById("prayerSaveBtn");
-var prayerNoteEl = document.getElementById("prayerNote");
 var prayerFor = "";
 var prayerDirty = false;
 
@@ -464,88 +464,160 @@ function postData(data) {
     if (!r.ok) throw new Error("저장 실패");
   });
 }
+function ensureScope(data, name, scopeMode) {
+  if (!data.checks[name]) data.checks[name] = { read: {}, write: {} };
+  if (!data.checks[name][scopeMode]) data.checks[name][scopeMode] = {};
+  if (!data.history[name]) data.history[name] = { read: {}, write: {} };
+  if (!data.history[name][scopeMode]) data.history[name][scopeMode] = {};
+}
+// 아직 저장되지 않은 내 체크 변경을 서버에서 받아온 데이터 위에 다시 얹음.
+// 늦게 도착한 불러오기/저장 결과가 방금 한 체크를 지우지 않게 합니다.
+function applyPendingTo(data, onlyScope, snapshot) {
+  var scopes = onlyScope ? [onlyScope] : Object.keys(pendingChanges);
+  scopes.forEach(function (scope) {
+    var changes = snapshot || pendingChanges[scope];
+    if (!changes) return;
+    var parts = scope.split("|");
+    var name = parts[0], scopeMode = parts[1];
+    ensureScope(data, name, scopeMode);
+    Object.keys(changes).forEach(function (key) {
+      var change = changes[key];
+      if (change.checked) {
+        data.checks[name][scopeMode][key] = 1;
+        data.history[name][scopeMode][key] = change.date;
+      } else {
+        delete data.checks[name][scopeMode][key];
+        delete data.history[name][scopeMode][key];
+      }
+    });
+  });
+}
 function applyData(data) {
+  applyPendingTo(data);
   checks = data.checks;
   checkHistory = data.history;
   prayers = data.prayers;
 }
+function firstPendingScope() {
+  var scopes = Object.keys(pendingChanges).filter(function (scope) {
+    return Object.keys(pendingChanges[scope]).length > 0;
+  });
+  return scopes.length ? scopes[0] : "";
+}
 function refresh() {
+  var seq = ++refreshSeq;
+  var gen = dataGen;
   return fetchData().then(function (fresh) {
+    // 더 최근 불러오기가 있거나, 불러오는 동안 저장이 끝났으면 옛 결과는 버림
+    if (seq !== refreshSeq || gen !== dataGen) return;
     applyData(fresh);
     render();
   }).catch(function () {
-    setStatus("기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", true);
+    if (seq === refreshSeq) {
+      setStatus("기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", true);
+    }
   });
 }
 
-// 내 이름·현재 진도표의 체크와 날짜 기록만 최신 저장본에 덮어써서,
-// 다른 사람 기록과 기도 제목을 지우지 않게 저장
-function save() {
+// 전체를 덮어쓰지 않고, 내가 바꾼 칸만 최신 저장본에 반영해서 저장합니다.
+// 그래서 불러오기가 끝나기 전에 체크해도 이전 기록이 지워지지 않고,
+// 저장하는 동안 새로 체크한 것도 사라지지 않습니다.
+function save(scopeArg) {
   if (saving) { saveAgain = true; return; }
+  if (prayerSaving) {
+    setTimeout(function () { save(scopeArg); }, 900);
+    return;
+  }
+  var scope = scopeArg || firstPendingScope() || (selected + "|" + mode);
+  if (!pendingChanges[scope] || !Object.keys(pendingChanges[scope]).length) {
+    var next = firstPendingScope();
+    if (next && next !== scope) { save(next); return; }
+    render();
+    return;
+  }
   saving = true;
-  var name = selected;
-  var currentMode = mode;
-  var myChecks = {};
-  var map = (checks[name] && checks[name][currentMode]) || {};
-  Object.keys(map).forEach(function (k) { myChecks[k] = 1; });
-  var myDates = {};
-  var dateMap = (checkHistory[name] && checkHistory[name][currentMode]) || {};
-  Object.keys(dateMap).forEach(function (k) {
-    if (myChecks[k]) myDates[k] = dateMap[k];
-  });
+  var parts = scope.split("|");
+  var name = parts[0], currentMode = parts[1];
+  var saveOk = false;
 
   setStatus("저장하는 중입니다…");
   fetchData().then(function (fresh) {
-    if (!fresh.checks[name]) fresh.checks[name] = { read: {}, write: {} };
-    fresh.checks[name][currentMode] = myChecks;
-    if (!fresh.history[name]) fresh.history[name] = { read: {}, write: {} };
-    fresh.history[name][currentMode] = myDates;
+    // 최신 저장본을 받은 시점의 내 변경을 찍어 둠 (그 뒤 변경은 다음 저장으로)
+    var snapshot = {};
+    var current = pendingChanges[scope] || {};
+    Object.keys(current).forEach(function (k) {
+      snapshot[k] = { checked: current[k].checked, date: current[k].date };
+    });
+    applyPendingTo(fresh, scope, snapshot);
     return postData(fresh).then(fetchData).then(function (after) {
       var savedMap = (after.checks[name] && after.checks[name][currentMode]) || {};
-      var ok = Object.keys(myChecks).every(function (k) { return savedMap[k]; }) &&
-        Object.keys(savedMap).length === Object.keys(myChecks).length;
-      if (!ok) throw new Error("저장 확인 실패");
+      var ok = Object.keys(snapshot).every(function (k) {
+        return snapshot[k].checked ? !!savedMap[k] : !savedMap[k];
+      });
       applyData(after);
+      dataGen++;
+      if (!ok) throw new Error("저장 확인 실패");
+      // 저장에 포함됐고 그 사이 다시 바뀌지 않은 변경만 지움
+      var remaining = pendingChanges[scope] || {};
+      Object.keys(snapshot).forEach(function (k) {
+        var now = remaining[k];
+        if (now && now.checked === snapshot[k].checked && now.date === snapshot[k].date) {
+          delete remaining[k];
+        }
+      });
+      if (!Object.keys(remaining).length) delete pendingChanges[scope];
+      saveOk = true;
       setStatus("저장했어요.");
     });
   }).catch(function () {
     setStatus("저장하지 못했어요. 네모칸을 다시 눌러 주세요.", true);
   }).then(function () {
     saving = false;
-    if (saveAgain) {
+    var nextScope = firstPendingScope();
+    if (nextScope && (saveOk || saveAgain || nextScope !== scope)) {
       saveAgain = false;
-      save();
+      save(nextScope);
     } else {
+      saveAgain = false;
       render();
     }
   });
 }
 function savePrayer() {
+  if (saving || prayerSaving) {
+    setTimeout(savePrayer, 900);
+    return;
+  }
+  prayerSaving = true;
   var name = selected;
   var text = prayerTextEl.value.trim();
   setStatus("기도 제목을 저장하는 중입니다…");
   fetchData().then(function (fresh) {
+    // 체크 변경이 아직 저장 전이어도 함께 반영해 서로 지우지 않게 함
+    applyPendingTo(fresh);
     if (text) fresh.prayers[name] = text;
     else delete fresh.prayers[name];
     return postData(fresh).then(fetchData).then(function (after) {
       if ((after.prayers[name] || "") !== text) throw new Error("저장 확인 실패");
       applyData(after);
+      dataGen++;
       prayerDirty = false;
       setStatus(name + " 님 기도 제목을 저장했어요.");
       render();
     });
   }).catch(function () {
     setStatus("기도 제목을 저장하지 못했어요. 저장을 다시 눌러 주세요.", true);
+  }).then(function () {
+    prayerSaving = false;
   });
 }
-function scheduleSave() {
+function scheduleSave(scope) {
   if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(save, 700);
+  saveTimer = setTimeout(function () { save(scope); }, 700);
 }
 
 function selectName(name) {
   if (NAMES.indexOf(name) < 0) return;
-  if (typeof recognition !== "undefined" && recognition && listening) recognition.stop();
   selected = name;
   try { localStorage.setItem("bibleCheckName", selected); } catch (e) {}
   setStatus(selected + " 님 화면입니다.");
@@ -586,8 +658,11 @@ prayerModeBtn.addEventListener("click", function () {
 // 터치 한 번이 두 번 눌린 것으로 감지돼 체크가 풀리는 것을 막음:
 // 같은 칸을 짧은 시간 안에 다시 누른 것은 무시하고, 화면 전체를 다시 그리지 않고
 // 누른 칸만 그 자리에서 바꿉니다.
+// 스크롤하려고 손가락을 움직인 경우도 체크로 처리하지 않습니다.
 var lastTapKey = "";
 var lastTapTime = 0;
+var pointerStart = null;
+var suppressClickUntil = 0;
 function closestButton(el, attr) {
   while (el && el !== document) {
     if (el.getAttribute && el.getAttribute(attr)) return el;
@@ -595,7 +670,48 @@ function closestButton(el, attr) {
   }
   return null;
 }
+function pointerMoved(x, y) {
+  if (!pointerStart) return false;
+  var dx = x - pointerStart.x, dy = y - pointerStart.y;
+  return dx * dx + dy * dy > 100; // 10px 넘게 움직이면 스크롤로 봄
+}
+chartEl.addEventListener("pointerdown", function (event) {
+  pointerStart = { x: event.clientX, y: event.clientY };
+});
+chartEl.addEventListener("pointermove", function (event) {
+  if (pointerMoved(event.clientX, event.clientY)) {
+    suppressClickUntil = Date.now() + 600;
+  }
+});
+chartEl.addEventListener("pointerup", function (event) {
+  if (pointerMoved(event.clientX, event.clientY)) {
+    suppressClickUntil = Date.now() + 600;
+  }
+  pointerStart = null;
+});
+chartEl.addEventListener("pointercancel", function () {
+  suppressClickUntil = Date.now() + 600;
+  pointerStart = null;
+});
+chartEl.addEventListener("touchstart", function (event) {
+  var t = event.touches && event.touches[0];
+  if (t && !pointerStart) pointerStart = { x: t.clientX, y: t.clientY };
+}, { passive: true });
+chartEl.addEventListener("touchmove", function (event) {
+  var t = event.touches && event.touches[0];
+  if (t && pointerMoved(t.clientX, t.clientY)) {
+    suppressClickUntil = Date.now() + 600;
+  }
+}, { passive: true });
+chartEl.addEventListener("touchend", function (event) {
+  var t = event.changedTouches && event.changedTouches[0];
+  if (t && pointerMoved(t.clientX, t.clientY)) {
+    suppressClickUntil = Date.now() + 600;
+  }
+  pointerStart = null;
+}, { passive: true });
 chartEl.addEventListener("click", function (event) {
+  if (Date.now() < suppressClickUntil) return;
   var btn = closestButton(event.target, "data-key");
   if (!btn) return;
   var key = btn.getAttribute("data-key");
@@ -618,6 +734,12 @@ chartEl.addEventListener("click", function (event) {
     checkHistory[selected][mode][key] = todayStr();
     checked = true;
   }
+  var scope = selected + "|" + mode;
+  if (!pendingChanges[scope]) pendingChanges[scope] = {};
+  pendingChanges[scope][key] = {
+    checked: checked,
+    date: checked ? checkHistory[selected][mode][key] : ""
+  };
   btn.className = checked ? "checked " + mode : "";
   btn.textContent = (checked ? "✓" : "") + key.split("-").pop();
 
@@ -633,67 +755,12 @@ chartEl.addEventListener("click", function (event) {
   }
   renderSummary();
   renderHistory();
-  scheduleSave();
+  scheduleSave(scope);
 });
 
-// 기도 제목: 타이핑 또는 말로 받아적기(브라우저 음성 인식, 한국어)
+// 기도 제목: 직접 타이핑해서 저장
 prayerTextEl.addEventListener("input", function () { prayerDirty = true; });
 prayerSaveBtn.addEventListener("click", savePrayer);
-var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-var recognition = null;
-var listening = false;
-function disableMic() {
-  recognition = null;
-  micBtn.disabled = true;
-  micBtn.textContent = "🎤 말로 쓰기 안 됨";
-  prayerNoteEl.textContent = "이 브라우저에서는 말로 쓰기가 안 돼요. 칸을 눌러 직접 적어 주세요.";
-}
-if (!SpeechRecognition) {
-  disableMic();
-} else {
-  try {
-  recognition = new SpeechRecognition();
-  recognition.lang = "ko-KR";
-  recognition.interimResults = true;
-  recognition.continuous = true;
-  var baseText = "";
-  recognition.onresult = function (event) {
-    var spoken = "";
-    for (var i = 0; i < event.results.length; i++) {
-      spoken += event.results[i][0].transcript;
-    }
-    prayerTextEl.value = baseText + (baseText && spoken ? " " : "") + spoken;
-    prayerDirty = true;
-  };
-  recognition.onend = function () {
-    listening = false;
-    micBtn.classList.remove("listening");
-    micBtn.textContent = "🎤 말로 쓰기";
-    prayerNoteEl.textContent = "받아적었어요. 다 되면 저장을 눌러 주세요.";
-  };
-  recognition.onerror = function (event) {
-    listening = false;
-    micBtn.classList.remove("listening");
-    micBtn.textContent = "🎤 말로 쓰기";
-    prayerNoteEl.textContent = event.error === "not-allowed"
-      ? "마이크 사용을 허락해 주셔야 말로 쓸 수 있어요. 칸을 눌러 직접 적으셔도 돼요."
-      : "말을 잘 못 들었어요. 말로 쓰기를 다시 눌러 주세요.";
-  };
-  micBtn.addEventListener("click", function () {
-    if (listening) { recognition.stop(); return; }
-    baseText = prayerTextEl.value.trim();
-    try {
-      recognition.start();
-      listening = true;
-      micBtn.classList.add("listening");
-      micBtn.textContent = "⏹ 그만 듣기";
-      prayerNoteEl.textContent = "듣고 있어요. 기도 제목을 말씀해 주세요.";
-    } catch (e) {}
-  });
-  } catch (e) {
-    disableMic();
-  }
-}
 
 render();
 refresh();
