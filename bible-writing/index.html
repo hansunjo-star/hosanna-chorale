@@ -88,7 +88,15 @@
 </header>
 
 <div id="topbar"><div class="inner">
-  <div id="nameGrid" role="group" aria-label="이름 선택"></div>
+  <div id="nameGrid" role="group" aria-label="이름 선택">
+    <button type="button" data-name="김제희" class="selected">김제희</button>
+    <button type="button" data-name="김정현">김정현</button>
+    <button type="button" data-name="원미례">원미례</button>
+    <button type="button" data-name="임은주">임은주</button>
+    <button type="button" data-name="전은주">전은주</button>
+    <button type="button" data-name="조한선">조한선</button>
+    <button type="button" data-name="최정희">최정희</button>
+  </div>
   <div id="modeGrid" role="group" aria-label="성경 읽기 쓰기 기도 제목 선택">
     <button type="button" id="readMode" class="read">성경 읽기</button>
     <button type="button" id="writeMode" class="write">성경 쓰기</button>
@@ -605,11 +613,16 @@ prayerSaveBtn.addEventListener("click", savePrayer);
 var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 var recognition = null;
 var listening = false;
-if (!SpeechRecognition) {
+function disableMic() {
+  recognition = null;
   micBtn.disabled = true;
   micBtn.textContent = "🎤 말로 쓰기 안 됨";
   prayerNoteEl.textContent = "이 브라우저에서는 말로 쓰기가 안 돼요. 칸을 눌러 직접 적어 주세요.";
+}
+if (!SpeechRecognition) {
+  disableMic();
 } else {
+  try {
   recognition = new SpeechRecognition();
   recognition.lang = "ko-KR";
   recognition.interimResults = true;
@@ -648,6 +661,9 @@ if (!SpeechRecognition) {
       prayerNoteEl.textContent = "듣고 있어요. 기도 제목을 말씀해 주세요.";
     } catch (e) {}
   });
+  } catch (e) {
+    disableMic();
+  }
 }
 
 render();
