@@ -340,13 +340,17 @@ function renderHistory() {
       byDay[id].push(key);
     });
   });
+  // 주간 기록은 이번 주(월요일 시작)만 보여줌. 지난주 기록은 매주 월요일에
+  // 새로 시작하며 보이지 않게 되고, 체크 자체는 그대로 유지됨.
+  var thisMonday = mondayOf(todayStr());
   var weeks = {}; // 월요일 날짜 문자열 -> [{date, mode, keys}]
   var legacy = [];
   Object.keys(byDay).forEach(function (id) {
     var parts = id.split("|");
     var entry = { date: parts[0], mode: parts[1], keys: byDay[id] };
-    if (!entry.date) { legacy.push(entry); return; }
+    if (!entry.date) return;
     var mon = mondayOf(entry.date);
+    if (mon.getTime() !== thisMonday.getTime()) return;
     var wid = mon.getFullYear() + "-" + (mon.getMonth() + 1) + "-" + mon.getDate();
     if (!weeks[wid]) weeks[wid] = { monday: mon, entries: [] };
     weeks[wid].entries.push(entry);
@@ -368,6 +372,10 @@ function renderHistory() {
   var weekList = Object.keys(weeks).map(function (k) { return weeks[k]; })
     .sort(function (a, b) { return b.monday - a.monday; });
   if (!weekList.length && !legacy.length) {
+    var thisFri = new Date(thisMonday);
+    thisFri.setDate(thisFri.getDate() + 4);
+    html += '<p class="history-week">' + fmtDate(thisMonday) + " ~ " +
+      fmtDate(thisFri) + " 주</p>";
     html += '<p class="history-empty">아직 기록이 없어요. 아래 네모칸을 체크하면 ' +
       "여기에 날짜별로 기록돼요.</p>";
   }
